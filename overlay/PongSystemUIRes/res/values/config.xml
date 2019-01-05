@@ -11,4 +11,5 @@
     <dimen name="status_bar_padding_end">45px</dimen>
     <dimen name="status_bar_padding_start">45px</dimen>
     <dimen name="status_bar_padding_top">20px</dimen>
+    <bool name="doze_display_state_supported">true</bool>
 </resources>
