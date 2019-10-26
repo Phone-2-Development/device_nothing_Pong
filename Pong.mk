@@ -31,6 +31,9 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 # API
 PRODUCT_SHIPPING_API_LEVEL := 33
 
+# Characteristics
+PRODUCT_CHARACTERISTICS := nosdcard
+
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio.effect@7.0-impl \
