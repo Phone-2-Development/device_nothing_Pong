@@ -7,6 +7,9 @@ bluetooth.leaudio.dual_bidirection_swb.supported=true
 persist.bluetooth.leaudio.notify.idle.during.call=true
 ro.bluetooth.leaudio_offload.supported=true
 
+# Charger
+ro.charger.enable_suspend=1
+
 # CNE
 persist.vendor.cne.feature=1
 
