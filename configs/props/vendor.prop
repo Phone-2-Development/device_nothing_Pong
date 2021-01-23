@@ -9,6 +9,7 @@ audio.deep_buffer.media=true
 audio.offload.video=true
 ro.af.client_heap_size_kbyte=7168
 ro.audio.flinger_standbytime_ms=2000
+ro.audio.monitorRotation=true
 vendor.audio.feature.a2dp_offload.enable=true
 vendor.audio.feature.afe_proxy.enable=true
 vendor.audio.feature.battery_listener.enable=true
