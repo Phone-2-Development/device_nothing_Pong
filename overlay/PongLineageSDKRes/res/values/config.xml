@@ -5,4 +5,5 @@
 -->
 <resources>
     <bool name="config_chargingControlEnabled">true</bool>
+    <bool name="config_deviceSupportsWirelessCharging">true</bool>
 </resources>
