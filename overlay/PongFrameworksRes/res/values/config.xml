@@ -21,7 +21,6 @@
     <!-- Display refresh rate & color (LTPO 120Hz AMOLED) -->
     <integer name="config_defaultPeakRefreshRate">120</integer>
     <integer name="config_defaultRefreshRate">0</integer>
-    <bool name="config_setColorTransformAccelerated">true</bool>
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAfterScreenOffByDefault">true</bool>
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
