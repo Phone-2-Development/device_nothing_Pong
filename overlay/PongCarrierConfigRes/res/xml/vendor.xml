@@ -5529,4 +5529,17 @@
     <carrier_config cid="2018" name="Reliance Jio">
         <int name="ims.sa_disable_policy_int" value="0" />
     </carrier_config>
+    <!-- Do not allow VoLTE on TIM Brazil -->
+    <carrier_config mcc="724" mnc="02">
+        <boolean name="carrier_volte_available_bool" value="false" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="03">
+        <boolean name="carrier_volte_available_bool" value="false" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
+    </carrier_config>
+    <carrier_config mcc="724" mnc="04">
+        <boolean name="carrier_volte_available_bool" value="false" />
+        <boolean name="carrier_wfc_ims_available_bool" value="false" />
+    </carrier_config>
 </carrier_config_list>
