@@ -27,6 +27,10 @@ ro.media.recorder-max-base-layer-fps=60
 persist.vendor.data.mode=concurrent
 ro.vendor.use_data_netmgrd=true
 
+# Nothing feature
+ro.build.nothing.feature.base=0x14245b9fff
+ro.build.nothing.feature.diff.device.Pong=0x3d1a42000
+
 # Radio
 ril.subscription.types=NV,RUIM
 ro.telephony.sim_slots.count=2
