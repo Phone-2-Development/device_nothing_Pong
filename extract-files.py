@@ -103,6 +103,8 @@ blob_fixups: blob_fixups_user_type = {
             r'(<Config\s+Id="(0x0000(?:1080|1087|1098|1099|109A))"([^>]*?Target="taro,cape,ukee"[^>]*?)\s+Fps="90"([^>]*?)/>)',
             r'\1\n        <Config\n            Id="\2"\3\4/>',
         ),
+    'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
+        .add_line_if_missing('setsockopt: 1'),
     'vendor/etc/seccomp_policy/qcrilnr@2.0.policy': blob_fixup()
         .regex_replace('socket: arg0 == .*', 'socket: 1')
         .add_line_if_missing('faccessat2: 1'),
