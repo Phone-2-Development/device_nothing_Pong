@@ -205,6 +205,7 @@
     <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
 
     <!-- Fingerprint -->
+    <bool name="config_screen_off_udfps_enabled">true</bool>
     <string-array name="config_udfps_enroll_stage_thresholds" translatable="false">
         <item>0.25</item>
         <item>0.5</item>
