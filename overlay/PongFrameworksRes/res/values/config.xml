@@ -229,6 +229,9 @@
     <!-- Thermal -->
     <integer name="config_shutdownBatteryTemperature">600</integer>
 
+    <!-- Wi-Fi Display -->
+    <bool name="config_enableWifiDisplay">true</bool>
+
     <!-- Vibrator -->
     <integer name="config_defaultHapticFeedbackIntensity">3</integer>
     <integer name="config_defaultNotificationVibrationIntensity">3</integer>
