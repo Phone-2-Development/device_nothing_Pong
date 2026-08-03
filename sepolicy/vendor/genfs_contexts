@@ -9,6 +9,7 @@ genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui  
 
 # Sensors
 genfscon sysfs /devices/platform/goodix_ts.0/fp_state           u:object_r:vendor_sysfs_sensors:s0
+genfscon sysfs /devices/platform/goodix_ts.0/gesture/touch_data u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/goodix_ts.0/single_tap         u:object_r:vendor_sysfs_sensors:s0
 
 # Vibrator
