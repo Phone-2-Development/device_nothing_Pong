@@ -29,6 +29,7 @@ namespace {
 
 constexpr const char* kFodEnablePath = "/sys/devices/platform/goodix_ts.0/gesture/fod_en";
 constexpr const char* kSingleTapEnablePath = "/sys/devices/platform/goodix_ts.0/gesture/single_en";
+constexpr const char* kTouchDataPath = "/sys/devices/platform/goodix_ts.0/gesture/touch_data";
 constexpr const char* kFpStatePath = "/sys/devices/platform/goodix_ts.0/fp_state";
 constexpr const char* kSingleTapPath = "/sys/devices/platform/goodix_ts.0/single_tap";
 
@@ -99,6 +100,33 @@ bool readFpState(int fd, int& screenX, int& screenY) {
     screenX = x;
     screenY = y;
     return state > 0;
+}
+
+void readTouchCoordinates(float& x, float& y) {
+    x = 0.0f;
+    y = 0.0f;
+
+    int fd = TEMP_FAILURE_RETRY(open(kTouchDataPath, O_RDONLY | O_CLOEXEC));
+    if (fd < 0) {
+        ALOGW("failed to open %s: %d", kTouchDataPath, errno);
+        return;
+    }
+
+    char buffer[64];
+    ssize_t rc = TEMP_FAILURE_RETRY(read(fd, buffer, sizeof(buffer) - 1));
+    close(fd);
+    if (rc <= 0) {
+        ALOGW("failed to read %s: %zd", kTouchDataPath, rc);
+        return;
+    }
+    buffer[rc] = '\0';
+
+    unsigned int rawX = 0;
+    unsigned int rawY = 0;
+    if (sscanf(buffer, "x:%x\ny:%x", &rawX, &rawY) == 2) {
+        x = static_cast<float>(rawX);
+        y = static_cast<float>(rawY);
+    }
 }
 
 }  // anonymous namespace
@@ -551,6 +579,11 @@ std::vector<Event> SingleTapSensor::readEvents() {
     event.sensorHandle = mSensorInfo.sensorHandle;
     event.sensorType = mSensorInfo.type;
     event.timestamp = ::android::elapsedRealtimeNano();
+    float x = 0.0f;
+    float y = 0.0f;
+    readTouchCoordinates(x, y);
+    event.u.data[0] = x;
+    event.u.data[1] = y;
     events.push_back(event);
     return events;
 }
