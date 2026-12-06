@@ -129,6 +129,9 @@ TARGET_RECOVERY_UI_MARGIN_HEIGHT := 107
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# SEPolicy
+include device/qcom/sepolicy_vndr/SEPolicy.mk
+
 # Verified Boot
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
