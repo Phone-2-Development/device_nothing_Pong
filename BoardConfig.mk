@@ -33,6 +33,9 @@ TARGET_CPU_VARIANT_RUNTIME := kryo300
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := taro
 
+# Display
+TARGET_SCREEN_DENSITY := 420
+
 # Kernel
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
