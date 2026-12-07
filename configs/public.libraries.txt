@@ -1,2 +1,5 @@
 libOpenCL.so
+libadsprpc.so
+libcdsprpc.so
 libqti-perfd-client.so
+libsdsprpc.so
