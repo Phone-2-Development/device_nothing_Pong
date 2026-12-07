@@ -58,9 +58,18 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
+    charger_fw_fstab.qti \
     fstab.qcom \
+    init.qcom.rc \
     init.qcom.recovery.rc \
-    ueventd.qcom.rc
+    init.qti.kernel.rc \
+    init.qti.write.sh \
+    init.target.rc \
+    ueventd.qcom.rc \
+    vendor_bt_firmware_mountpoint \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint \
+    vendor_modprobe.sh
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
