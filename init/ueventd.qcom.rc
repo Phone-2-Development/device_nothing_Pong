@@ -1,0 +1,54 @@
+#
+# SPDX-FileCopyrightText: The Linux Foundation
+# SPDX-FileCopyrightText: Qualcomm Innovation Center, Inc.
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: BSD-3-Clause
+#
+
+firmware_directories /vendor/firmware_mnt/image/
+
+subsystem mem_buf_vm
+    devname uevent_devpath
+    dirname /dev/mem_buf_vm
+
+# DIAG
+/dev/diag                 0660   system     oem_2901
+
+# GPU
+/dev/kgsl-3d0             0666   system     system
+/sys/class/kgsl/kgsl-3d0  perfcounter 0660  root       shell
+
+# Memory & DMA
+/dev/membuf               0664   system     system
+/dev/mem_buf_vm/*         0444   system     system
+/dev/dma_heap/qcom,*      0444   system     system
+
+# Crypto & TEE
+/dev/qseecom              0660   system     drmrpc
+/dev/qce                  0660   system     drmrpc
+/dev/smcinvoke            0660   system     drmrpc
+
+# DSP & RemoteProc
+/dev/adsprpc-smd          0664   system     system
+/dev/adsprpc-smd-secure   0644   system     system
+/dev/sdsprpc-smd          0660   system     system
+/dev/subsys_*             0640   system     system
+/dev/remoteproc*          0640   system     system
+/dev/ramdump*             0640   system     system
+/sys/class/devcoredump/devcd* data 0600     system     system
+
+# Storage & FRP
+/dev/0:0:0:49476          0600   system     system
+/dev/block/platform/soc/1d84000.ufshc/by-name/frp 0600 system system
+
+# System & Power
+/dev/rtc0                 0660   system     system
+/dev/kmsg                 0620   root       system
+/dev/power_state          0660   system     system
+/dev/battery_data         0660   system     system
+/dev/system_health_monitor 0644  radio      system
+/dev/uio0                 0660   system     system
+/dev/uio1                 0660   system     system
+/dev/uio2                 0660   system     system
+/dev/bus/usb/*            0660   root       usb
+/dev/hidraw*              0660   system     system
