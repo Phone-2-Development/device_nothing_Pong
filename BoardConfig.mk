@@ -135,6 +135,10 @@ TARGET_USERIMAGES_USE_F2FS := true
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
+# Security
+BOOT_SECURITY_PATCH := 2026-09-05
+VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
+
 # Verified Boot
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
