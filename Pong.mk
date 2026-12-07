@@ -170,4 +170,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 
+# Vendor service manager
+PRODUCT_PACKAGES += \
+    vndservicemanager
+
 $(call inherit-product-if-exists, vendor/nothing/Pong/Pong-vendor.mk)
