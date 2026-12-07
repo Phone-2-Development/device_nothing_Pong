@@ -1,0 +1,3 @@
+recovery_only(`
+    allow init proc_firmware_config:file w_file_perms;
+')

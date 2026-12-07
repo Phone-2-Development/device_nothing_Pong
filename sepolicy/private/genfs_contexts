@@ -1,0 +1,3 @@
+recovery_only(`
+    genfscon proc /sys/kernel/firmware_config u:object_r:proc_firmware_config:s0
+')
