@@ -51,6 +51,18 @@ prebuilt_etc {
 }
 
 sh_binary {
+    name: "init.kernel.post_boot.sh",
+    src: "init.kernel.post_boot.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.qti.kernel.sh",
+    src: "init.qti.kernel.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.qti.write.sh",
     src: "init.qti.write.sh",
     vendor: true,

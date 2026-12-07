@@ -60,9 +60,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     charger_fw_fstab.qti \
     fstab.qcom \
+    init.kernel.post_boot.sh \
     init.qcom.rc \
     init.qcom.recovery.rc \
     init.qti.kernel.rc \
+    init.qti.kernel.sh \
     init.qti.write.sh \
     init.target.rc \
     ueventd.qcom.rc \
