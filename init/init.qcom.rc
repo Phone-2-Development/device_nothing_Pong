@@ -14,6 +14,8 @@ on early-init
     symlink /vendor/bt_firmware /bt_firmware
     symlink /vendor/dsp /dsp
 
+    chown system graphics /sys/class/drm/card0/device/power/control
+
     write /sys/bus/platform/devices/1d84000.ufshc/clkscale_enable 0
     write /sys/bus/platform/devices/1d84000.ufshc/auto_hibern8 0
     write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 0
@@ -56,9 +58,16 @@ on boot
     chown root system /sys/kernel/dload/dload_mode
     chmod 0660 /sys/kernel/dload/dload_mode
 
+    chown root graphics /sys/module/msm_drm/parameters/dsi_display0
+    chmod 0640 /sys/module/msm_drm/parameters/dsi_display0
+
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
+
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
     mkdir /data/vendor/ssrdump 0770 root system
+    mkdir /data/vendor/display 0770 system graphics
     mkdir /data/vendor/lm 0700 root root
     mkdir /data/vendor/tzstorage 0770 system system
     mkdir /data/vendor/qtee 0770 system system
