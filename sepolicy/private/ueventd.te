@@ -1,0 +1,2 @@
+allow ueventd tmpfs:chr_file { relabelfrom setattr };
+allow ueventd loop_control_device:chr_file relabelto;
