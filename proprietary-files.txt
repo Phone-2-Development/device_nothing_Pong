@@ -1,5 +1,37 @@
 # All proprietary files from this list are from Nothing Phone (2) (Pong-B4.1-261014-1615).
 
+# ADSP & CDSP
+vendor/bin/adsprpcd
+vendor/bin/cdsprpcd
+vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
+vendor/etc/init/vendor.qti.cdsprpc-service.rc
+vendor/lib64/libadsp_default_listener.so
+vendor/lib64/libadsprpc.so
+vendor/lib64/libcdsp_default_listener.so
+vendor/lib64/libcdsprpc.so
+vendor/lib64/libsdsprpc.so
+vendor/lib64/vendor.qti.hardware.dsp@1.0.so
+
+# Core QCOM
+vendor/bin/irsc_util
+vendor/bin/msm_irqbalance
+vendor/bin/pd-mapper
+vendor/bin/pm-proxy
+vendor/bin/pm-service
+vendor/bin/qrtr-ns
+vendor/bin/tftp_server
+vendor/etc/init/vendor.qti.tftp.rc
+vendor/etc/msm_irqbalance.conf
+vendor/etc/sec_config
+vendor/lib64/libjson.so
+vendor/lib64/libmdmdetect.so
+vendor/lib64/libperipheral_client.so
+vendor/lib64/libqmi_cci.so
+vendor/lib64/libqmi_common_so.so
+vendor/lib64/libqmi_csi.so
+vendor/lib64/libqmi_encdec.so
+vendor/lib64/libqsocket.so
+
 # Display
 vendor/bin/hw/vendor.display.color@1.0-service
 vendor/etc/display/DPU820.xml
@@ -125,3 +157,7 @@ vendor/lib64/libdrmtime.so
 vendor/lib64/librpmb.so
 vendor/lib64/libssd.so
 vendor/lib64/libtime_genoff.so
+
+# Time
+vendor/bin/time_daemon
+vendor/etc/init/init.time_daemon.rc
