@@ -60,6 +60,11 @@ ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
 ro.vendor.perf.scroll_opt=1
 
+# Security & DRM
+drm.service.enabled=true
+ro.crypto.metadata_init_delete_all_keys.enabled=true
+vendor.gatekeeper.disable_spu=true
+
 # USB
 persist.sys.usb.config=none
 ro.usb.uvc.enabled=true
