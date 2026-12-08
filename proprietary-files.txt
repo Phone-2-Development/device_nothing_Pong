@@ -19,7 +19,10 @@ vendor/bin/pd-mapper
 vendor/bin/pm-proxy
 vendor/bin/pm-service
 vendor/bin/qrtr-ns
+vendor/bin/rmt_storage
+vendor/bin/ssr_setup
 vendor/bin/tftp_server
+vendor/etc/init/vendor.qti.rmt_storage.rc
 vendor/etc/init/vendor.qti.tftp.rc
 vendor/etc/msm_irqbalance.conf
 vendor/etc/sec_config
