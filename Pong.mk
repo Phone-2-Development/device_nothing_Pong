@@ -36,6 +36,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service \
     android.hardware.audio@7.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
     audio.primary.taro \
     audio.r_submix.default \
     audio.usb.default \
@@ -48,6 +49,7 @@ PRODUCT_PACKAGES += \
     libqcompostprocbundle \
     libqcomvisualizer \
     libqcomvoiceprocessing \
+    sound_trigger.primary.taro \
     vendor.qti.hardware.AGMIPC@1.0-impl \
     vendor.qti.hardware.AGMIPC@1.0-service \
     vendor.qti.hardware.pal@1.0-impl
