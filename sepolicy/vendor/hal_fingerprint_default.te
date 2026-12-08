@@ -1,0 +1,8 @@
+hal_client_domain(hal_fingerprint_default, vendor_hal_perf)
+
+allow hal_fingerprint_default goodix_fp_device:chr_file rw_file_perms;
+allow hal_fingerprint_default { vendor_goodix_data_file vendor_goodix_persist_file }:dir create_dir_perms;
+allow hal_fingerprint_default { vendor_goodix_data_file vendor_goodix_persist_file }:file create_file_perms;
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_default uhid_device:chr_file rw_file_perms;
