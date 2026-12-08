@@ -170,3 +170,6 @@ vendor/lib64/libtime_genoff.so
 # Time
 vendor/bin/time_daemon
 vendor/etc/init/init.time_daemon.rc
+
+# Wi-Fi
+vendor/bin/cnss-daemon

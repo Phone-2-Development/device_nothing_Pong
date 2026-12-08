@@ -45,6 +45,8 @@ on late-fs
 on post-fs-data
     restorecon_recursive /mnt/vendor/persist
     mkdir /vendor/data/tombstones 0771 system system
+    write /sys/kernel/cnss/fs_ready 1
+    write /sys/kernel/cnss/recovery 1
 
 on early-boot
     verity_update_state
@@ -64,6 +66,7 @@ on charger
     setprop sys.usb.controller a600000.dwc3
     wait /sys/class/udc/${sys.usb.controller}
     setprop sys.usb.configfs 1
+    write /sys/kernel/cnss/charger_mode 1
     write /sys/devices/system/cpu/cpu0/online 1
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor powersave
     write /sys/devices/system/cpu/cpu1/online 0
