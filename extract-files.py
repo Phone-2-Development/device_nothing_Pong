@@ -25,12 +25,31 @@ namespace_imports = [
     'vendor/qcom/opensource/dataservices',
 ]
 
+def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_{partition}' if partition == 'vendor' else None
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    (
+        'com.qualcomm.qti.dpm.api@1.0',
+        'vendor.qti.diaghal@1.0',
+        'vendor.qti.hardware.dpmservice@1.0',
+        'vendor.qti.imsrtpservice@3.0',
+    ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti': blob_fixup()
+    (
+        'vendor/bin/cnd',
+        'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
+        'vendor/bin/netmgrd',
+        'vendor/lib64/lib-imscommon.so',
+        'vendor/lib64/lib-imsrcsservice.so',
+        'vendor/lib64/lib-imsservice.so',
+        'vendor/lib64/lib-rtpsl.so',
+        'vendor/lib64/libcne.so',
+        'vendor/lib64/libwqe.so',
+    ): blob_fixup()
         .replace_needed('libqti_vndfwk_detect_vendor.so', 'libqti_vndfwk_detect.so'),
     (
         'vendor/bin/hw/android.hardware.gnss-aidl-service-qti',
@@ -55,6 +74,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n', ''),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
+    'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
+        .add_needed('libhidlbase_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
