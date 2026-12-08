@@ -76,6 +76,8 @@ subsystem mem_buf_vm
 /dev/bus/usb/*            0660   root       usb
 /dev/hidraw*              0660   system     system
 
+# Vibrator
+
 # Wi-Fi
 /dev/wlan                 0660   wifi       wifi
 /dev/wcnss_wlan           0660   system     system
