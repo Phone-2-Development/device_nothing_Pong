@@ -18,6 +18,11 @@ subsystem mem_buf_vm
 /dev/msm_audio_ion        0660   system     audio
 /dev/msm_audio_ion_cma    0660   system     audio
 
+# Bluetooth
+/dev/btpower              0660   bluetooth  system
+/dev/btfmslim             0660   bluetooth  system
+/dev/ttyHS0               0660   bluetooth  bluetooth
+
 # DIAG
 /dev/diag                 0660   system     oem_2901
 
