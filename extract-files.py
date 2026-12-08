@@ -30,6 +30,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti': blob_fixup()
+        .replace_needed('libqti_vndfwk_detect_vendor.so', 'libqti_vndfwk_detect.so'),
     (
         'vendor/bin/hw/android.hardware.security.keymint-service-qti',
         'vendor/lib64/libqtikeymint.so',
