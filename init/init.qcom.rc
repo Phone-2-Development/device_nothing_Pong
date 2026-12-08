@@ -84,6 +84,8 @@ on boot
     chown system system /sys/class/leds/vibrator/rtp
     chown system system /sys/class/leds/vibrator/seq
     chown system system /sys/class/leds/vibrator/state
+    chown system system /sys/class/qcom-battery/scenario_fcc
+    chown system system /sys/class/qcom-battery/wireless_boost_en
 
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
