@@ -33,6 +33,12 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti': blob_fixup()
         .replace_needed('libqti_vndfwk_detect_vendor.so', 'libqti_vndfwk_detect.so'),
     (
+        'vendor/bin/hw/android.hardware.gnss-aidl-service-qti',
+        'vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so',
+    ): blob_fixup()
+        .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so')
+        .replace_needed('libqti_vndfwk_detect_vendor.so', 'libqti_vndfwk_detect.so'),
+    (
         'vendor/bin/hw/android.hardware.security.keymint-service-qti',
         'vendor/lib64/libqtikeymint.so',
     ): blob_fixup()
