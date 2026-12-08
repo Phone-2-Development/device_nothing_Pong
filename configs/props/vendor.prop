@@ -65,6 +65,9 @@ drm.service.enabled=true
 ro.crypto.metadata_init_delete_all_keys.enabled=true
 vendor.gatekeeper.disable_spu=true
 
+# SSR
+persist.vendor.ssr.restart_level=ALL_ENABLE
+
 # USB
 persist.sys.usb.config=none
 ro.usb.uvc.enabled=true
