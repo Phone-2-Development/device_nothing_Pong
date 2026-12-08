@@ -11,6 +11,13 @@ subsystem mem_buf_vm
     devname uevent_devpath
     dirname /dev/mem_buf_vm
 
+# Audio
+/dev/aud_pasthru_adsp     0660   system     audio
+/dev/avtimer              0660   system     audio
+/dev/msm_adsp_sleepmon    0660   system     audio
+/dev/msm_audio_ion        0660   system     audio
+/dev/msm_audio_ion_cma    0660   system     audio
+
 # DIAG
 /dev/diag                 0660   system     oem_2901
 
