@@ -97,6 +97,7 @@ on post-fs-data
     mkdir /data/vendor/audio/acdbdata 0770 media audio
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    mkdir /data/vendor/camera 0770 camera camera
     mkdir /data/vendor/nfc 0770 nfc nfc
     mkdir /data/vendor/sensors 0770 system system
     mkdir /data/vendor/wifi 0770 wifi wifi
