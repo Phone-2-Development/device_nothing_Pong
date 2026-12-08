@@ -220,6 +220,10 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     vendor/qcom/opensource/usb/etc
 
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
