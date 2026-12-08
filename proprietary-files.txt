@@ -17,6 +17,8 @@ vendor/etc/acdbdata/waipio_qrd/QRD_acdb_cal.acdb
 vendor/etc/acdbdata/waipio_qrd/QRD_workspaceFileXml.qwsp
 vendor/firmware/stereo.cnt
 vendor/firmware/tfa98xx.cnt
+vendor/lib/rfsa/adsp/libtfadsp_rx.so
+vendor/lib/rfsa/adsp/libtfadsp_tx.so
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
