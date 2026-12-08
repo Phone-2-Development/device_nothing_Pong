@@ -161,6 +161,17 @@ ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
 ro.vendor.perf.scroll_opt=1
 
+# Radio & DPM
+persist.radio.multisim.config=dsds
+persist.vendor.dpm.vndr.feature=11
+persist.vendor.dpm.vndr.halservice.enable=1
+persist.vendor.dpm.vndr.idletimer.mode=default
+persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.custom_ecc=1
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.procedure_bytes=SKIP
+persist.vendor.radio.sib16_support=1
+
 # Security & DRM
 drm.service.enabled=true
 ro.crypto.metadata_init_delete_all_keys.enabled=true
