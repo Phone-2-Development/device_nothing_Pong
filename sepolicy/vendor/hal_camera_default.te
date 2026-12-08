@@ -1,0 +1,2 @@
+add_service(hal_camera_default, vendor_noth_camera_service)
+allow hal_camera_default vendor_noth_camera_service:service_manager find;
