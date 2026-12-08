@@ -185,6 +185,10 @@ vendor/lib64/libtime_genoff.so
 vendor/bin/time_daemon
 vendor/etc/init/init.time_daemon.rc
 
+# Touchscreen
+vendor/firmware/goodix_cfg_group.bin
+vendor/firmware/goodix_firmware.bin
+
 # Vibrator
 vendor/firmware/haptic_ram.bin
 vendor/firmware/haptic_rtp.bin
