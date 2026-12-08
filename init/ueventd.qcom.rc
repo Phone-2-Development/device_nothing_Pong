@@ -46,6 +46,10 @@ subsystem mem_buf_vm
 /dev/mem_buf_vm/*         0444   system     system
 /dev/dma_heap/qcom,*      0444   system     system
 
+# NFC
+/dev/nq-nci               0660   nfc        nfc
+/dev/p73                  0660   secure_element secure_element
+
 # Crypto & TEE
 /dev/qseecom              0660   system     drmrpc
 /dev/qce                  0660   system     drmrpc
