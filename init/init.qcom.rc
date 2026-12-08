@@ -50,6 +50,7 @@ on boot
     mkdir /mnt/vendor/persist/iar_db 0770 system system
 
     chmod 0755 /system/bin/ip
+    setprop wifi.interface wlan0
     write /proc/sys/net/netfilter/nf_conntrack_tcp_be_liberal 1
 
     chown root system /sys/kernel/dload/emmc_dload
@@ -73,6 +74,15 @@ on post-fs-data
     mkdir /data/vendor/audio 0770 audio audio
     mkdir /data/vendor/audio/acdbdata 0770 media audio
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/sockets 0770 wifi wifi
+    mkdir /data/vendor/wifi/hostapd 0770 wifi wifi
+    mkdir /data/vendor/wifi/hostapd/ctrl 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa_supplicant 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /dev/socket/wifihal 0770 wifi wifi
+    chmod 2770 /dev/socket/wifihal
     mkdir /data/vendor/lm 0700 root root
     mkdir /data/vendor/tzstorage 0770 system system
     mkdir /data/vendor/qtee 0770 system system
@@ -106,3 +116,12 @@ service irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     class core
     user root
     oneshot
+
+service cnss-daemon /vendor/bin/cnss-daemon -n -l
+    class late_start
+    user system
+    group system inet net_admin wifi
+    capabilities NET_ADMIN
+
+on property:sys.shutdown.requested=*
+    write /sys/kernel/shutdown_wlan/shutdown 1
