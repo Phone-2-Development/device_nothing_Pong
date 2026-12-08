@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Display cutout & rounded corners (stock Pong 1080x2412) -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M540.2,33C524.1,33 511,46.1 511,62.3C511,78.4 524.1,91.5 540.2,91.5C556.4,91.5 569.5,78.4 569.5,62.3C569.5,46.1 556.4,33 540.2,33ZM540.2,83.8C528.3,83.8 518.8,74.1 518.8,62.3C518.8,50.5 528.4,40.9 540.2,40.9C552,40.9 561.7,50.5 561.7,62.3C561.7,74.1 552,83.8 540.2,83.8Z @left</string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M454.0, 0.0 h 86.0 v 126 h -86.0 Z @left</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+    <dimen name="rounded_corner_content_padding">16dp</dimen>
+    <dimen name="rounded_corner_radius">115px</dimen>
+    <dimen name="status_bar_height_default">126px</dimen>
+    <dimen name="status_bar_height_landscape">36dp</dimen>
+    <dimen name="status_bar_height_portrait">126px</dimen>
+
+    <!-- Navigation bar & gestures -->
+    <bool name="config_showNavigationBar">true</bool>
+    <bool name="config_navBarCanMove">false</bool>
+
+    <!-- Display refresh rate & color (LTPO 120Hz AMOLED) -->
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+    <integer name="config_defaultRefreshRate">0</integer>
+    <bool name="config_setColorTransformAccelerated">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">false</bool>
+
+    <!-- Brightness & auto-brightness (stock Pong) -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.05</item>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.05</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.4</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0</item>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">4000</integer>
+    <integer name="config_autoBrightnessShortTermModelTimeout">120000</integer>
+
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+        <item>80</item>
+        <item>120</item>
+        <item>200</item>
+        <item>400</item>
+        <item>800</item>
+        <item>1500</item>
+        <item>3000</item>
+        <item>5000</item>
+        <item>7500</item>
+        <item>10000</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>4.0</item>
+        <item>8.0</item>
+        <item>14.0</item>
+        <item>22.0</item>
+        <item>30.0</item>
+        <item>40.0</item>
+        <item>50.0</item>
+        <item>65.0</item>
+        <item>80.0</item>
+        <item>95.0</item>
+        <item>110.0</item>
+        <item>130.0</item>
+        <item>155.0</item>
+        <item>190.0</item>
+        <item>230.0</item>
+        <item>290.0</item>
+        <item>360.0</item>
+        <item>440.0</item>
+        <item>560.0</item>
+        <item>720.0</item>
+        <item>980.0</item>
+        <item>1200.0</item>
+        <item>1440.0</item>
+    </array>
+
+    <integer-array name="config_ambientBrighteningThresholds">
+        <item>10000</item>
+        <item>5000</item>
+        <item>4333</item>
+        <item>3666</item>
+        <item>3000</item>
+        <item>2760</item>
+        <item>2520</item>
+        <item>2280</item>
+        <item>2040</item>
+        <item>1800</item>
+        <item>800</item>
+        <item>527</item>
+        <item>500</item>
+        <item>400</item>
+        <item>248</item>
+        <item>100</item>
+    </integer-array>
+    <integer-array name="config_ambientDarkeningThresholds">
+        <item>853</item>
+        <item>700</item>
+        <item>683</item>
+        <item>666</item>
+        <item>650</item>
+        <item>640</item>
+        <item>630</item>
+        <item>620</item>
+        <item>610</item>
+        <item>600</item>
+        <item>500</item>
+        <item>500</item>
+        <item>440</item>
+        <item>385</item>
+        <item>311</item>
+        <item>200</item>
+    </integer-array>
+    <integer-array name="config_ambientThresholdLevels">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+    </integer-array>
+
+    <!-- Biometrics / Optical UDFPS (stock Pong) -->
+    <string-array name="config_biometric_sensors" translatable="false">
+        <item>0:2:15</item>
+    </string-array>
+    <integer-array name="config_udfps_sensor_props" translatable="false">
+        <item>540</item>
+        <item>2186</item>
+        <item>93</item>
+    </integer-array>
+
+    <!-- Audio, IMS, ZRAM -->
+    <bool name="config_supportAudioSourceUnprocessed">true</bool>
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_zramWriteback">true</bool>
+</resources>
