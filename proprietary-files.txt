@@ -12,6 +12,12 @@ vendor/lib64/libcdsprpc.so
 vendor/lib64/libsdsprpc.so
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
+# Audio
+vendor/etc/acdbdata/waipio_qrd/QRD_acdb_cal.acdb
+vendor/etc/acdbdata/waipio_qrd/QRD_workspaceFileXml.qwsp
+vendor/firmware/stereo.cnt
+vendor/firmware/tfa98xx.cnt
+
 # Core QCOM
 vendor/bin/irsc_util
 vendor/bin/msm_irqbalance
