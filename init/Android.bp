@@ -57,6 +57,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.qcom.sh",
+    src: "init.qcom.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.qti.kernel.sh",
     src: "init.qti.kernel.sh",
     vendor: true,
