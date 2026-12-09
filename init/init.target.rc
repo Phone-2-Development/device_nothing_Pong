@@ -48,6 +48,14 @@ on post-fs-data
     write /sys/kernel/cnss/fs_ready 1
     write /sys/kernel/cnss/recovery 1
 
+    # Camera calibration
+    copy /mnt/vendor/persist/camera/bokeh_caldata_uw_persist.bin /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    chmod 0444 /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    copy /mnt/vendor/persist/camera/ois_caldata_wide_persist.bin /data/vendor/camera/ois_caldata_wide_persist.bin
+    chmod 0444 /data/vendor/camera/ois_caldata_wide_persist.bin
+    chown cameraserver audio /data/vendor/camera/ois_caldata_wide_persist.bin
+
 on early-boot
     verity_update_state
 
@@ -55,6 +63,14 @@ on boot
     write /dev/cpuset/audio-app/cpus 1-2
     chown system /sys/devices/system/cpu/hyp_core_ctl/enable
     chown system /sys/devices/system/cpu/hyp_core_ctl/hcc_min_freq
+
+    # Touchscreen gestures
+    chown system system /sys/devices/platform/goodix_ts.0/edge_mode
+    write /sys/devices/platform/goodix_ts.0/edge_mode 4
+    chown system system /sys/devices/platform/goodix_ts.0/gesture/fod_en
+    write /sys/devices/platform/goodix_ts.0/gesture/fod_en 1
+    chown system system /sys/devices/platform/goodix_ts.0/gesture/single_en
+    write /sys/devices/platform/goodix_ts.0/gesture/single_en 1
 
 on init && property:ro.boot.mode=charger
     wait_for_prop vendor.all.modules.ready 1
