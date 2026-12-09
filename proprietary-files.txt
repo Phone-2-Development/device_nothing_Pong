@@ -1066,17 +1066,11 @@ vendor/bin/hw/qcrilNrd
 vendor/bin/ims_rtp_daemon
 vendor/bin/imsdaemon
 vendor/bin/ks
-vendor/bin/mdm_helper
-vendor/bin/mdm_helper_proxy
 vendor/bin/netmgrd
 vendor/bin/port-bridge
 vendor/bin/qmipriod
 vendor/bin/qms
-vendor/bin/qrtr-cfg
-vendor/bin/qrtr-lookup
 vendor/bin/qti
-vendor/bin/qtigetprop
-vendor/bin/qtisetprop
 vendor/bin/shsusrd
 vendor/bin/vendor.dpmd
 vendor/etc/cne/mwqem.conf
