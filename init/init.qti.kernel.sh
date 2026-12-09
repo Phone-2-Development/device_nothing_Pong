@@ -6,13 +6,18 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
-start_online_prime_core() {
-    bootmode=$(getprop ro.bootmode)
-    if [ "$bootmode" != "charger" ]; then
-        if [ "$(cat /sys/devices/system/cpu/cpu7/online)" = "0" ]; then
-            echo 1 > /sys/devices/system/cpu/cpu7/online
-        fi
-    fi
+pin_display_and_gpu_irqs() {
+    while read -r col1 rest; do
+        irq="${col1%:}"
+        case "$rest" in
+            *" msm_drm")
+                echo 2 > "/proc/irq/${irq}/smp_affinity_list" 2>/dev/null
+                ;;
+            *" kgsl_3d0_irq")
+                echo 1 > "/proc/irq/${irq}/smp_affinity_list" 2>/dev/null
+                ;;
+        esac
+    done < /proc/interrupts
 }
 
 start_msm_irqbalance() {
@@ -21,5 +26,5 @@ start_msm_irqbalance() {
     fi
 }
 
-start_online_prime_core
+pin_display_and_gpu_irqs
 start_msm_irqbalance
