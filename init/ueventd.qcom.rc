@@ -13,14 +13,11 @@ subsystem mem_buf_vm
 
 # Audio
 /dev/aud_pasthru_adsp     0660   system     audio
-/dev/avtimer              0660   system     audio
 /dev/msm_adsp_sleepmon    0660   system     audio
 /dev/msm_audio_ion        0660   system     audio
-/dev/msm_audio_ion_cma    0660   system     audio
 
 # Bluetooth
 /dev/btpower              0660   bluetooth  system
-/dev/btfmslim             0660   bluetooth  system
 /dev/ttyHS0               0660   bluetooth  bluetooth
 
 # Camera
@@ -30,19 +27,9 @@ subsystem mem_buf_vm
 /dev/v4l-subdev*          0660   system     camera
 /dev/video*               0660   system     camera
 
-# DIAG
-/dev/diag                 0660   system     oem_2901
-
 # Display
-/dev/mdss_rotator         0664   system     system
 /sys/devices/platform/soc/ae00000.qcom,mdss_mdp power/control 0664 system graphics
 /sys/devices/virtual/hdcp/msm_hdcp min_level_change 0664 system graphics
-/sys/class/graphics/fb0   idle_time                0664 system graphics
-/sys/class/graphics/fb0   dynamic_fps              0664 system graphics
-/sys/class/graphics/fb0   dyn_pu                   0664 system graphics
-/sys/class/graphics/fb0   modes                    0664 system graphics
-/sys/class/graphics/fb0   mode                     0664 system graphics
-/sys/class/graphics/fb0   msm_cmd_autorefresh_en   0664 system graphics
 
 # Fingerprint
 /dev/goodix_fp            0660   system     system
@@ -58,7 +45,6 @@ subsystem mem_buf_vm
 
 # NFC
 /dev/pn553                0660   nfc        nfc
-/dev/p73                  0660   secure_element secure_element
 
 # Crypto & TEE
 /dev/qseecom              0660   system     drmrpc
@@ -69,7 +55,6 @@ subsystem mem_buf_vm
 /dev/adsprpc-smd          0664   system     system
 /dev/adsprpc-smd-secure   0644   system     system
 /dev/sdsprpc-smd          0660   system     system
-/dev/subsys_*             0640   system     system
 /dev/remoteproc*          0640   system     system
 /dev/ramdump*             0640   system     system
 /sys/class/devcoredump/devcd* data 0600     system     system
@@ -81,19 +66,10 @@ subsystem mem_buf_vm
 # System & Power
 /dev/rtc0                 0660   system     system
 /dev/kmsg                 0620   root       system
-/dev/power_state          0660   system     system
-/dev/battery_data         0660   system     system
-/dev/system_health_monitor 0644  radio      system
 /dev/uio0                 0660   system     system
 /dev/uio1                 0660   system     system
 /dev/uio2                 0660   system     system
-/dev/bus/usb/*            0660   root       usb
-/dev/hidraw*              0660   system     system
-
-# Vibrator
 
 # Wi-Fi
 /dev/wlan                 0660   wifi       wifi
-/dev/wcnss_wlan           0660   system     system
-/dev/wcnss_ctrl           0660   system     system
 /sys/devices/platform/soc/1c00000.qcom,pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/wlan*/queues/rx-* rps_cpus 0660 system system
