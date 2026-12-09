@@ -30,10 +30,6 @@ on fs
     chmod 0771 /mnt/vendor/persist
     restorecon_recursive /mnt/vendor/persist
     mkdir /mnt/vendor/persist/data 0700 system system
-    chmod 0666 /sys/bus/i2c/devices/2-0034/reg
-    chmod 0666 /sys/bus/i2c/devices/2-0034/rw
-    chmod 0666 /sys/bus/i2c/devices/2-0035/reg
-    chmod 0666 /sys/bus/i2c/devices/2-0035/rw
 
 on post-fs
     setrlimit 8 67108864 67108864
@@ -43,8 +39,6 @@ on late-fs
     mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs-data
-    restorecon_recursive /mnt/vendor/persist
-    mkdir /vendor/data/tombstones 0771 system system
     write /sys/kernel/cnss/fs_ready 1
     write /sys/kernel/cnss/recovery 1
 
@@ -60,7 +54,6 @@ on early-boot
     verity_update_state
 
 on boot
-    write /dev/cpuset/audio-app/cpus 1-2
     chown system /sys/devices/system/cpu/hyp_core_ctl/enable
     chown system /sys/devices/system/cpu/hyp_core_ctl/hcc_min_freq
 
@@ -127,6 +120,5 @@ on property:sys.boot_completed=1
     write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 1
     write /sys/block/sda/queue/nr_requests 128
     write /sys/block/sda/queue/iostats 1
-    write /sys/block/sda/queue/iosched/slice_idle 0
     write /dev/sys/fs/by-name/userdata/data_io_flag 8
     write /dev/sys/fs/by-name/userdata/node_io_flag 8
