@@ -661,6 +661,8 @@ vendor/lib64/libscveObjectSegmentation.so
 vendor/lib64/libscveObjectTracker.so
 
 # Core QCOM
+vendor/bin/init.qti.qcv.sh
+vendor/etc/init/init.qti.qcv.rc
 vendor/bin/irsc_util
 vendor/bin/msm_irqbalance
 vendor/bin/pd-mapper
