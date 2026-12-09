@@ -35,8 +35,5 @@ telephony.active_modems.max_count=2
 # SSR
 persist.vendor.ssr.restart_level=ALL_ENABLE
 
-# Time services
-persist.timed.enable=true
-
 # Vendor
 ro.vendor.qti.va_aosp.support=1

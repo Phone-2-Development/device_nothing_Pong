@@ -101,14 +101,9 @@ ro.opengles.version=196610
 # Media
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
-debug.stagefright.ccodec=4
-debug.stagefright.omx_default_rank=0
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
-ro.vendor.perf-hal.ver=2.3
-ro.vendor.perf.scroll_opt=1
-ro.vendor.qspm.enable=true
 
 # Radio & DPM
 persist.radio.multisim.config=dsds
@@ -122,7 +117,6 @@ persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.sib16_support=1
 
 # Security & DRM
-drm.service.enabled=true
 ro.hardware.keystore_desede=true
 ro.crypto.metadata_init_delete_all_keys.enabled=true
 vendor.gatekeeper.disable_spu=true
@@ -131,12 +125,10 @@ vendor.gatekeeper.disable_spu=true
 persist.vendor.sensors.enable.mag_filter=true
 
 # Storage
-persist.sys.fuse.passthrough.enable=true
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 ro.incremental.enable=yes
 
 # USB
-persist.sys.usb.config=none
 ro.usb.uvc.enabled=true
 sys.usb.mtp.batchcancel=1
 vendor.usb.controller=a600000.dwc3
