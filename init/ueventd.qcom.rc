@@ -27,6 +27,15 @@ subsystem mem_buf_vm
 /dev/v4l-subdev*          0660   system     camera
 /dev/video*               0660   system     camera
 
+# Data & IPA
+/dev/dpl_ctrl             0660   usb        usb
+/dev/ipa                  0660   radio      radio
+/dev/ipa_adpl             0660   system     oem_2905
+/dev/ipa_lnx_stats_ioctl  0640   radio      radio
+/dev/ipa_odl_ctl          0660   radio      radio
+/dev/rmnet_ctrl           0660   usb        usb
+/dev/wwan_ioctl           0660   radio      radio
+
 # Display
 /sys/devices/platform/soc/ae00000.qcom,mdss_mdp power/control 0664 system graphics
 /sys/devices/virtual/hdcp/msm_hdcp min_level_change 0664 system graphics
