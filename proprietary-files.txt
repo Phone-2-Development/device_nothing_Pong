@@ -1340,6 +1340,11 @@ vendor/etc/sensors/config/sns_tilt_to_wake.json
 vendor/etc/sensors/config/sns_transport_ppe.json
 vendor/etc/sensors/config/sns_wrist_pedo.json
 
+# Thermal
+vendor/bin/thermal-engine-v2
+vendor/etc/init/init_thermal-engine-v2.rc
+vendor/etc/thermal.mid.conf:vendor/etc/thermal-engine.conf;TRYSRCFIRST
+
 # Time
 vendor/bin/time_daemon
 vendor/etc/init/init.time_daemon.rc
