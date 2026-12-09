@@ -191,6 +191,7 @@ PRODUCT_PACKAGES += \
     init.kernel.post_boot.sh \
     init.qcom.rc \
     init.qcom.recovery.rc \
+    init.qcom.sh \
     init.qti.kernel.rc \
     init.qti.kernel.sh \
     init.qti.write.sh \
