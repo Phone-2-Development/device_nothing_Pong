@@ -8,9 +8,6 @@ import /vendor/etc/init/hw/init.qcom.usb.rc
 import /vendor/etc/init/hw/init.target.rc
 
 on early-init
-    mount tracefs tracefs /sys/kernel/tracing
-    chmod 0755 /sys/kernel/tracing
-
     symlink /vendor/firmware_mnt /firmware
     symlink /vendor/bt_firmware /bt_firmware
     symlink /vendor/dsp /dsp
@@ -25,62 +22,34 @@ on early-init
     chmod 0620 /dev/kmsg
 
 on init
-    symlink /sdcard /mnt/sdcard
     symlink /sdcard /storage/sdcard0
 
-on early-boot
-    setrlimit 8 67108864 67108864
-
-    chown system system /mnt/vendor/persist/data/pfm/licenses
-    chmod 0775 /mnt/vendor/persist/data/pfm/licenses
-    chown system system /mnt/vendor/persist/data/pfm/licenses/store_0
-    chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_0
-    chown system system /mnt/vendor/persist/data/pfm/licenses/store_1
-    chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_1
-    chown system system /mnt/vendor/persist/data/pfm/licenses/store_2
-    chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_2
-    chown system system /mnt/vendor/persist/data/pfm/licenses/store_3
-    chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_3
-    chown system system /mnt/vendor/persist/data/pfm/licenses/store_4
-    chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_4
-
 on boot
-    chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
-    chmod 0660 /sys/module/bluetooth_power/parameters/power
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/state
     chmod 0660 /sys/class/rfkill/rfkill0/state
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/device/extldo
-    chmod 0660 /sys/class/rfkill/rfkill0/device/extldo
 
     mkdir /mnt/vendor/persist/bluetooth 0770 bluetooth bluetooth
     mkdir /mnt/vendor/persist/goodix 0770 system system
     mkdir /mnt/vendor/persist/time 0770 system system
-    mkdir /mnt/vendor/persist/secnvm 0770 system system
-    mkdir /mnt/vendor/persist/iar_db 0770 system system
 
-    chmod 0755 /system/bin/ip
     setprop wifi.interface wlan0
     write /proc/sys/net/netfilter/nf_conntrack_tcp_be_liberal 1
 
     chown root system /sys/kernel/dload/emmc_dload
     chmod 0660 /sys/kernel/dload/emmc_dload
-    chown root system /dev/block/bootdevice/by-name/ramdump
-    chmod 0660 /dev/block/bootdevice/by-name/ramdump
     chown root system /sys/kernel/dload/dload_mode
     chmod 0660 /sys/kernel/dload/dload_mode
 
     chown root graphics /sys/module/msm_drm/parameters/dsi_display0
     chmod 0640 /sys/module/msm_drm/parameters/dsi_display0
 
-    chown system system /sys/class/backlight/panel0-backlight/brightness
-    chown system system /sys/class/backlight/panel0-backlight/max_brightness
     chown media audio /sys/kernel/snd_card/card_state
     chown system system /sys/class/qcom-battery/scenario_fcc
     chown system system /sys/class/qcom-battery/wireless_boost_en
 
 on post-fs-data
-    mkdir /data/vendor/misc 01771 system system
     mkdir /data/vendor/ssrdump 0770 root system
     mkdir /data/vendor/display 0770 system graphics
     mkdir /data/vendor/audio 0770 audio audio
@@ -101,17 +70,12 @@ on post-fs-data
     chmod 2770 /dev/socket/wifihal
     mkdir /data/vendor/lm 0700 root root
     mkdir /data/vendor/tzstorage 0770 system system
-    mkdir /data/vendor/qtee 0770 system system
     mkdir /data/vendor/tombstones 0771 system system
     mkdir /data/vendor/tombstones/rfs 0771 system system
-    mkdir /data/vendor/ramdump 0771 root system
     mkdir /data/vendor/time 0700 system system
     mkdir /data/vendor/perfd 0770 root system
     chmod 2770 /data/vendor/perfd
     rm /data/vendor/perfd/default_values
-    mkdir /data/vendor/swap 0770 root system
-    chmod 2770 /data/vendor/swap
-    mkdir /data/vendor/tui 0700 system drmrpc
 
     setprop vold.post_fs_data_done 1
 
