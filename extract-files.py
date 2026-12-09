@@ -87,6 +87,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
         .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
+    'vendor/etc/seccomp_policy/qcrilnr@2.0.policy': blob_fixup()
+        .regex_replace('socket: arg0 == .*', 'socket: 1')
+        .add_line_if_missing('faccessat2: 1'),
     (
         'vendor/lib64/libarcsoft_dark_vision_raw.so',
     ): blob_fixup()
