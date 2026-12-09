@@ -256,7 +256,11 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
     PongFrameworksRes \
-    PongSystemUIRes
+    PongNfcRes \
+    PongSettingsProviderRes \
+    PongSettingsRes \
+    PongSystemUIRes \
+    PongWifiRes
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

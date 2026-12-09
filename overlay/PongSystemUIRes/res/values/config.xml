@@ -4,9 +4,12 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <bool name="config_vibrateOnIconAnimation">true</bool>
+    <dimen name="keyguard_indication_margin_bottom">320px</dimen>
     <dimen name="physical_power_button_center_screen_location_y">1009px</dimen>
-    <dimen name="status_bar_padding_end">8dp</dimen>
-    <dimen name="status_bar_padding_start">8dp</dimen>
-    <dimen name="status_bar_padding_top">4dp</dimen>
+    <item name="pixel_pitch" format="float" type="dimen">64.4</item>
+    <dimen name="status_bar_padding_end">45px</dimen>
+    <dimen name="status_bar_padding_start">45px</dimen>
+    <dimen name="status_bar_padding_top">20px</dimen>
     <integer name="config_chargingFastThreshold">7500000</integer>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <integer-array name="config_wifiRssiLevelThresholds">
+        <item>-93</item>
+        <item>-82</item>
+        <item>-71</item>
+        <item>-65</item>
+    </integer-array>
+    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported" translatable="false">true</bool>
+    <string name="wifi_tether_configure_ssid_default" translatable="false">Nothing Phone (2)</string>
+</resources>
