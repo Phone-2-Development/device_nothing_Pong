@@ -76,15 +76,6 @@ on boot
     chown system system /sys/class/backlight/panel0-backlight/brightness
     chown system system /sys/class/backlight/panel0-backlight/max_brightness
     chown media audio /sys/kernel/snd_card/card_state
-    chown system system /sys/class/leds/vibrator/activate
-    chown system system /sys/class/leds/vibrator/brightness
-    chown system system /sys/class/leds/vibrator/duration
-    chown system system /sys/class/leds/vibrator/gain
-    chown system system /sys/class/leds/vibrator/index
-    chown system system /sys/class/leds/vibrator/loop
-    chown system system /sys/class/leds/vibrator/rtp
-    chown system system /sys/class/leds/vibrator/seq
-    chown system system /sys/class/leds/vibrator/state
     chown system system /sys/class/qcom-battery/scenario_fcc
     chown system system /sys/class/qcom-battery/wireless_boost_en
 
