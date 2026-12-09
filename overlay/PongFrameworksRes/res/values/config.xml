@@ -158,4 +158,65 @@
     <bool name="config_device_vt_available">true</bool>
     <bool name="config_device_wfc_ims_available">true</bool>
     <bool name="config_zramWriteback">true</bool>
+
+    <!-- Display colors -->
+    <integer-array name="config_availableColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>260</item>
+    </integer-array>
+    <integer-array name="config_displayCompositionColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>260</item>
+    </integer-array>
+    <integer-array name="config_displayCompositionColorSpaces">
+        <item>0</item>
+        <item>1</item>
+        <item>0</item>
+    </integer-array>
+    <bool name="config_enableBurnInProtection">true</bool>
+    <string-array name="config_nightDisplayColorTemperatureCoefficients">
+        <item>0.0000000000</item>
+        <item>0.0000000000</item>
+        <item>1.0000000000</item>
+        <item>0.0000000000</item>
+        <item>0.0001636364</item>
+        <item>0.3352000000</item>
+        <item>0.0000000000</item>
+        <item>0.0003496503</item>
+        <item>-0.4376923077</item>
+    </string-array>
+    <string-array name="config_nightDisplayColorTemperatureCoefficientsNative">
+        <item>0.0000000000</item>
+        <item>0.0000000000</item>
+        <item>1.0000000000</item>
+        <item>0.0000000000</item>
+        <item>0.0001636364</item>
+        <item>0.3352000000</item>
+        <item>0.0000000000</item>
+        <item>0.0003496503</item>
+        <item>-0.4376923077</item>
+    </string-array>
+
+    <!-- Doze -->
+    <bool name="config_dozePulsePickup">true</bool>
+    <string name="config_dozeTapSensorType" translatable="false">org.lineageos.sensor.single_touch</string>
+    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
+
+    <!-- Fingerprint -->
+    <string-array name="config_udfps_enroll_stage_thresholds" translatable="false">
+        <item>0.25</item>
+        <item>0.5</item>
+        <item>0.55</item>
+    </string-array>
+
+    <!-- Thermal -->
+    <integer name="config_shutdownBatteryTemperature">600</integer>
+
+    <!-- Vibrator -->
+    <integer name="config_defaultHapticFeedbackIntensity">3</integer>
+    <integer name="config_defaultNotificationVibrationIntensity">3</integer>
+    <integer name="config_defaultRingVibrationIntensity">3</integer>
+    <bool name="config_enableHapticTextHandle">true</bool>
 </resources>
