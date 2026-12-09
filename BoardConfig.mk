@@ -59,7 +59,6 @@ TARGET_NEEDS_DTBOIMAGE := true
 
 # Display
 SOONG_CONFIG_qtidisplay_udfps := true
-TARGET_HAS_WIDE_COLOR_DISPLAY := true
 TARGET_SCREEN_DENSITY := 420
 
 # Filesystem
@@ -214,4 +213,3 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 -include vendor/nothing/Pong/BoardConfigVendor.mk
-
