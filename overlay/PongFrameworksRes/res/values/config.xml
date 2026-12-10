@@ -153,8 +153,11 @@
         <item>93</item>
     </integer-array>
 
-    <!-- Audio, IMS, ZRAM -->
+    <!-- Audio, Bluetooth, Telephony & ZRAM -->
     <bool name="config_supportAudioSourceUnprocessed">true</bool>
+    <integer name="config_bluetooth_idle_cur_ma">6</integer>
+    <integer name="config_bluetooth_rx_cur_ma">28</integer>
+    <integer name="config_bluetooth_tx_cur_ma">36</integer>
     <bool name="config_device_volte_available">true</bool>
     <bool name="config_device_vt_available">true</bool>
     <bool name="config_device_wfc_ims_available">true</bool>
