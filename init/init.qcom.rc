@@ -24,6 +24,10 @@ on early-init
 on init
     symlink /sdcard /storage/sdcard0
 
+on post-fs
+    chown system system /sys/panel_feature/hbm_mode
+    chmod 0660 /sys/panel_feature/hbm_mode
+
 on boot
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/state

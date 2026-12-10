@@ -230,6 +230,7 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,livedisplay_sdm,enable_dm,false)
 $(call soong_config_set_bool,livedisplay_sdm,enable_pa,true)
 $(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
+$(call soong_config_set,livedisplay_sysfs,se_path,/sys/panel_feature/hbm_mode)
 
 # Media
 PRODUCT_PACKAGES += \
