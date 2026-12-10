@@ -21,6 +21,7 @@
 #include <poll.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <condition_variable>
 #include <memory>
 #include <mutex>
@@ -42,7 +43,7 @@ namespace implementation {
 
 class ISensorsEventCallback {
   public:
-    virtual ~ISensorsEventCallback(){};
+    virtual ~ISensorsEventCallback() = default;
     virtual void postEvents(const std::vector<Event>& events, bool wakeup) = 0;
 };
 
@@ -61,6 +62,9 @@ class Sensor {
     Result injectEvent(const Event& event);
 
   protected:
+    void start();
+    void stop();
+    virtual void onStopLocked() {}
     virtual void run();
     virtual std::vector<Event> readEvents();
     static void startThread(Sensor* sensor);
@@ -86,22 +90,23 @@ class OneShotSensor : public Sensor {
   public:
     OneShotSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
 
-    virtual void batch(int32_t /* samplingPeriodNs */) override {}
+    void batch(int32_t /* samplingPeriodNs */) override {}
 
-    virtual Result flush() override { return Result::BAD_VALUE; }
+    Result flush() override { return Result::BAD_VALUE; }
 };
 
 class UdfpsSensor : public OneShotSensor {
   public:
     UdfpsSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
-    virtual ~UdfpsSensor() override;
+    ~UdfpsSensor() override;
 
-    virtual void activate(bool enable) override;
-    virtual void setOperationMode(OperationMode mode) override;
+    void activate(bool enable) override;
+    void setOperationMode(OperationMode mode) override;
 
   protected:
-    virtual void run() override;
-    virtual std::vector<Event> readEvents();
+    void onStopLocked() override;
+    void run() override;
+    std::vector<Event> readEvents() override;
 
   private:
     void interruptPoll();
@@ -117,14 +122,15 @@ class UdfpsSensor : public OneShotSensor {
 class SingleTapSensor : public OneShotSensor {
   public:
     SingleTapSensor(int32_t sensorHandle, ISensorsEventCallback* callback);
-    virtual ~SingleTapSensor() override;
+    ~SingleTapSensor() override;
 
-    virtual void activate(bool enable) override;
-    virtual void setOperationMode(OperationMode mode) override;
+    void activate(bool enable) override;
+    void setOperationMode(OperationMode mode) override;
 
   protected:
-    virtual void run() override;
-    virtual std::vector<Event> readEvents();
+    void onStopLocked() override;
+    void run() override;
+    std::vector<Event> readEvents() override;
 
   private:
     void interruptPoll();
