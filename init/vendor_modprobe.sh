@@ -21,13 +21,14 @@ for dir in ${POSSIBLE_DIRS}; do
     else
         blocklist_expr="-e %"
     fi
-    load_modules=$(cat ${dir}/modules.load | grep -w -v ${blocklist_expr})
-    first_module=$(echo ${load_modules} | cut -d " " -f1)
-    other_modules=$(echo ${load_modules} | cut -d " " -f2-)
-    if ! ${MODPROBE} -b -s -d ${dir} -a ${first_module} > /dev/null; then
-        continue
-    fi
-    for module in ${other_modules}; do
+    load_modules=""
+    for module in $(cat ${dir}/modules.load); do
+        norm="${module//-/_}"
+        if ! echo "${norm%.ko}" | grep -w -q ${blocklist_expr}; then
+            load_modules="${load_modules} ${module}"
+        fi
+    done
+    for module in ${load_modules}; do
         (${MODPROBE} -b -s -d ${dir} -a ${module} > /dev/null) &
     done
 
