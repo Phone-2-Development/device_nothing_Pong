@@ -21,6 +21,7 @@ namespace_imports = [
     'device/nothing/Pong',
     'hardware/qcom-caf/sm8450',
     'hardware/qcom-caf/wlan',
+    'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
 ]
@@ -34,11 +35,15 @@ lib_fixups: lib_fixups_user_type = {
         'com.qualcomm.qti.dpm.api@1.0',
         'vendor.qti.diaghal@1.0',
         'vendor.qti.hardware.dpmservice@1.0',
+        'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system_ext/etc/init/wfdservice.rc': blob_fixup()
+        .regex_replace(r'service wfdservice /system_ext/bin/wfdservice[\s\S]*?oneshot\n\n', '')
+        .regex_replace(r'\b(start|stop) wfdservice\b', r'\1 wfdservice64'),
     'system_ext/etc/permissions/privapp-permissions-NTCamera.xml': blob_fixup()
         .regex_replace(r'.*mediatek\.permission\.ACCESS_APU_SYS.*\n', ''),
     'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
