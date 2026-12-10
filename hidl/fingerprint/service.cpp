@@ -34,12 +34,14 @@ int main() {
 
     configureRpcThreadpool(1, true /*callerWillJoin*/);
 
-    if (bio != nullptr) {
-        if (::android::OK != bio->registerAsService()) {
-            return 1;
-        }
-    } else {
-        ALOGE("Can't create instance of BiometricsFingerprint, nullptr");
+    BiometricsFingerprint* impl = static_cast<BiometricsFingerprint*>(bio.get());
+    if (impl == nullptr || !impl->isValid()) {
+        ALOGE("Can't open BiometricsFingerprint HAL device");
+        return 1;
+    }
+
+    if (::android::OK != bio->registerAsService()) {
+        return 1;
     }
 
     joinRpcThreadpool();

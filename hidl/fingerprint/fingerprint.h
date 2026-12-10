@@ -264,7 +264,7 @@ typedef struct fingerprint_device {
     int (*goodixExtCmd)(struct fingerprint_device* dev, int32_t cmd, int32_t param);
 
     /* Reserved for backward binary compatibility */
-    void* reserved[4];
+    void* reserved[3];
 } fingerprint_device_t;
 
 typedef struct fingerprint_module {
