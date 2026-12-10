@@ -37,6 +37,7 @@ subsystem mem_buf_vm
 /dev/wwan_ioctl           0660   radio      radio
 
 # Display
+/dev/spec_sync            0660   system     system
 /sys/devices/platform/soc/ae00000.qcom,mdss_mdp power/control 0664 system graphics
 /sys/devices/virtual/hdcp/msm_hdcp min_level_change 0664 system graphics
 

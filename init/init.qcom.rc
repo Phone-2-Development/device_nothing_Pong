@@ -28,6 +28,9 @@ on post-fs
     chown system system /sys/panel_feature/hbm_mode
     chmod 0660 /sys/panel_feature/hbm_mode
 
+on early-boot
+    write /sys/module/drm/parameters/vblankoffdelay -1
+
 on boot
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/state
@@ -41,6 +44,7 @@ on boot
     chmod 2770 /dev/socket/qmux_radio
 
     mkdir /mnt/vendor/persist/bluetooth 0770 bluetooth bluetooth
+    mkdir /mnt/vendor/persist/display 0770 system graphics
     mkdir /mnt/vendor/persist/goodix 0770 system system
     mkdir /mnt/vendor/persist/time 0770 system system
 
