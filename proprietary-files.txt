@@ -1381,6 +1381,10 @@ vendor/etc/sensors/config/sns_tilt_sw_enabled.json
 vendor/etc/sensors/config/sns_tilt_to_wake.json
 vendor/etc/sensors/config/sns_transport_ppe.json
 vendor/etc/sensors/config/sns_wrist_pedo.json
+vendor/etc/sensors/config/waipio_default_sensors.json
+vendor/etc/sensors/config/waipio_dynamic_sensors.json
+vendor/etc/sensors/config/waipio_irq.json
+vendor/etc/sensors/config/waipio_power_0.json
 
 # Thermal
 vendor/bin/thermal-engine-v2
