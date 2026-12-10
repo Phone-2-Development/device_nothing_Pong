@@ -290,6 +290,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Security
 PRODUCT_PACKAGES += \
+    android.hardware.hardware_keystore_V1.xml \
     libvmmem
 
 PRODUCT_COPY_FILES += \
