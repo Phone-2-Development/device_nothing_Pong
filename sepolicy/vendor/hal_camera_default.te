@@ -5,3 +5,9 @@ allow hal_camera_default fwk_camera_hwservice:hwservice_manager find;
 binder_call(hal_camera_default, hal_camera_default)
 
 get_prop(hal_camera_default, camera_config_prop)
+
+allow { platform_app priv_app } vendor_noth_camera_service:service_manager find;
+binder_call({ platform_app priv_app }, hal_camera_default)
+binder_call(hal_camera_default, { platform_app priv_app })
+
+wakelock_use(hal_camera_default)
