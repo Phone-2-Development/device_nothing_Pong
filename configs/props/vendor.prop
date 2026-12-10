@@ -64,6 +64,8 @@ ro.soc.manufacturer=QTI
 
 # Display
 debug.renderengine.backend=skiavkthreaded
+debug.sf.early_gl_phase_offset_ns=2000000
+debug.sf.early_phase_offset_ns=4000000
 debug.sf.high_fps_early_gl_phase_offset_ns=-2000000
 debug.sf.high_fps_early_phase_offset_ns=-4000000
 debug.sf.high_fps_late_app_phase_offset_ns=1000000
@@ -81,6 +83,8 @@ ro.surface_flinger.set_touch_timer_ms=200
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.vsync_event_phase_offset_ns=2000000
+ro.surface_flinger.vsync_sf_event_phase_offset_ns=6000000
 ro.surface_flinger.wcg_composition_dataspace=143261696
 vendor.display.disable_3d_adaptive_tm=1
 vendor.display.disable_excl_rect=0
