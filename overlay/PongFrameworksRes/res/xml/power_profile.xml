@@ -166,5 +166,5 @@
     </array>
     <item name="bluetooth.active">130</item>
     <item name="bluetooth.on">1</item>
-    <item name="bluetooth.controller.voltage">4000</item>
+    <item name="bluetooth.controller.voltage">3700</item>
 </device>
