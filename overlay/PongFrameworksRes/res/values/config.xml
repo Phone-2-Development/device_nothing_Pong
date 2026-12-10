@@ -29,10 +29,9 @@
     <bool name="config_powerDecoupleInteractiveModeFromDisplay">false</bool>
     <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
 
-    <!-- Brightness & auto-brightness (stock Pong) -->
+    <!-- Brightness & auto-brightness (stock Pong, aligned to 4080 backlight cap) -->
     <bool name="config_automatic_brightness_available">true</bool>
     <bool name="config_allowAutoBrightnessWhileDozing">true</bool>
-    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.05</item>
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.05</item>
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.4</item>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
@@ -83,12 +82,12 @@
         <item>230.0</item>
         <item>290.0</item>
         <item>360.0</item>
-        <item>440.0</item>
-        <item>560.0</item>
-        <item>720.0</item>
+        <item>410.0</item>
+        <item>450.0</item>
+        <item>475.0</item>
+        <item>490.0</item>
+        <item>780.0</item>
         <item>980.0</item>
-        <item>1200.0</item>
-        <item>1440.0</item>
     </array>
 
     <integer-array name="config_ambientBrighteningThresholds">
