@@ -59,7 +59,9 @@ on boot
     chown root graphics /sys/module/msm_drm/parameters/dsi_display0
     chmod 0640 /sys/module/msm_drm/parameters/dsi_display0
 
+    chown media audio /sys/kernel/aud_dev/state
     chown media audio /sys/kernel/snd_card/card_state
+    chown system system /sys/kernel/boot_slpi/ssr
     chown system system /sys/class/qcom-battery/charging_en
     chown system system /sys/class/qcom-battery/wireless_boost_en
 
