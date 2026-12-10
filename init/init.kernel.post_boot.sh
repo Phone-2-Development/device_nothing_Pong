@@ -11,17 +11,7 @@ function configure_zram_parameters() {
         if [ -f /sys/block/zram0/comp_algorithm ]; then
             echo lz4 > /sys/block/zram0/comp_algorithm
         fi
-        if [ -f /sys/block/zram0/use_dedup ]; then
-            echo 1 > /sys/block/zram0/use_dedup
-        fi
         echo 4096M > /sys/block/zram0/disksize
-
-        if [ -e /sys/kernel/slab/zs_handle ]; then
-            echo 0 > /sys/kernel/slab/zs_handle/store_user
-        fi
-        if [ -e /sys/kernel/slab/zspage ]; then
-            echo 0 > /sys/kernel/slab/zspage/store_user
-        fi
 
         mkswap /dev/block/zram0
         swapon /dev/block/zram0 -p 32758
@@ -32,7 +22,7 @@ function configure_read_ahead_kb_values() {
     dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e sd)
     for dm in $dmpts; do
         if [ $(cat $(dirname $dm)/../removable) -eq 0 ]; then
-            echo 512 > $dm
+            echo 256 > $dm
         fi
     done
 }
