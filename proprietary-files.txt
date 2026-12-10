@@ -51,6 +51,10 @@ vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
 vendor/lib64/vendor.qti.hardware.fm@1.0.so
 
 # Camera & EVA
+system/etc/sysconfig/nothing-hiddenapi-package-allowlist.xml
+system_ext/etc/permissions/privapp-permissions-NTCamera.xml
+system_ext/lib64/libofflineproc_jni.so;SYMLINK=system_ext/priv-app/NTCamera/lib/arm64/libofflineproc_jni.so
+system_ext/priv-app/NTCamera/NTCamera.apk;PRESIGNED
 vendor/bin/hw/vendor.noth.hardware.camera-service
 vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64
 vendor/etc/camera/CFR_para4_Nothing_M_v100-8_AI.bin
@@ -59,6 +63,7 @@ vendor/etc/camera/arc_ghz_data1.bin
 vendor/etc/camera/arc_ghz_data2.bin
 vendor/etc/camera/arc_ghz_data3.bin
 vendor/etc/camera/camerainfo.xml
+vendor/etc/camera/Ndot-55.otf
 vendor/etc/camera/camxoverridesettings.txt
 vendor/etc/camera/decision.json
 vendor/etc/camera/default_params.xml
@@ -175,6 +180,7 @@ vendor/etc/camera/ntcamoverridesettings.txt
 vendor/etc/eva/facedetection/model3.dat
 vendor/etc/init/vendor.noth.hardware.camera-service.rc
 vendor/etc/init/vendor.qti.camera.provider@2.7-service_64.rc
+vendor/etc/permissions/com.nothing.features_vnd.xml
 vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service.xml
 vendor/firmware/CAMERA_ICP.b00
 vendor/firmware/CAMERA_ICP.b01
@@ -579,6 +585,7 @@ vendor/lib64/vendor.noth.hardware.camera-V1-ndk_platform.so
 vendor/lib64/vendor.noth.hardware.camera-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.aon@1.0-service-impl.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
+vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so:vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-nt.so
 
 vendor/lib/rfsa/adsp/bm2n00.bin
 vendor/lib/rfsa/adsp/bm2n01.bin
