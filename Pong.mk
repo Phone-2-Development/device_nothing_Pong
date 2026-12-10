@@ -263,6 +263,7 @@ PRODUCT_PACKAGES += \
     PongSettingsProviderRes \
     PongSettingsRes \
     PongSystemUIRes \
+    PongTeleServiceRes \
     PongWifiRes
 
 # Partitions
