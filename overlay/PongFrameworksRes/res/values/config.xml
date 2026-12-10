@@ -26,7 +26,6 @@
     <bool name="config_dozeAfterScreenOffByDefault">true</bool>
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
     <bool name="config_unplugTurnsOnScreen">true</bool>
-    <bool name="config_powerDecoupleInteractiveModeFromDisplay">false</bool>
     <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
 
     <!-- Brightness & auto-brightness (stock Pong, aligned to 4080 backlight cap) -->
