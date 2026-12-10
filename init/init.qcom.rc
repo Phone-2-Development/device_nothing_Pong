@@ -169,3 +169,7 @@ service charger /system/bin/charger
 on property:sys.boot_completed=1
     chown system system /sys/class/qcom-battery/charging_en
     chown system system /sys/class/qcom-battery/wireless_boost_en
+
+on property:vendor.media.target_variant=*
+    setprop ro.media.xml_variant.codecs ${vendor.media.target_variant}
+    setprop ro.media.xml_variant.codecs_performance ${vendor.media.target_variant}
