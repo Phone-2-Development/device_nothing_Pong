@@ -61,6 +61,7 @@ persist.vendor.qcom.bluetooth.twsp_state.enabled=false
 ro.bluetooth.a2dp_offload.supported=true
 
 # Camera
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera
 ro.camera.enableCamera1MaxZsl=1
 vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 

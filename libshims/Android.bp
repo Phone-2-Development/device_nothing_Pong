@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libofflineproc_shim",
+    srcs: ["libofflineproc_shim.cpp"],
+    shared_libs: ["libutils"],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}

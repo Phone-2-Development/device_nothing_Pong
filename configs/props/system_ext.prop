@@ -27,6 +27,7 @@ ro.media.recorder-max-base-layer-fps=60
 # Nothing feature
 ro.build.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
 ro.build.nothing.feature.diff.device.Pong=0x24100003044002001aa4144ac04803d1842000L
+ro.product.brand_device_name=Nothing Phone (2)
 
 # Radio
 ril.subscription.types=NV,RUIM
