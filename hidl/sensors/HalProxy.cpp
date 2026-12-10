@@ -24,7 +24,6 @@
 #include <dlfcn.h>
 
 #include <cinttypes>
-#include <cmath>
 #include <fstream>
 #include <functional>
 #include <thread>
@@ -260,7 +259,7 @@ Return<Result> HalProxy::initializeCommon(
         if (currRes != Result::OK) {
             result = currRes;
             ALOGE("Subhal '%s' failed to initialize.", mSubHalList[i]->getName().c_str());
-            break;
+            continue;
         }
     }
 
@@ -352,7 +351,7 @@ Return<void> HalProxy::debug(const hidl_handle& fd, const hidl_vec<hidl_string>&
         return Void();
     }
 
-    android::base::borrowed_fd writeFd = dup(fd->data[0]);
+    android::base::borrowed_fd writeFd(fd->data[0]);
 
     std::ostringstream stream;
     stream << "===HalProxy===" << std::endl;

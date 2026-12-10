@@ -113,7 +113,17 @@ Return<void> SensorsSubHal::debug(const hidl_handle& fd, const hidl_vec<hidl_str
         return Void();
     }
 
-    FILE* out = fdopen(dup(fd->data[0]), "w");
+    int dupFd = dup(fd->data[0]);
+    if (dupFd < 0) {
+        ALOGE("%s: failed to dup fd", __FUNCTION__);
+        return Void();
+    }
+    FILE* out = fdopen(dupFd, "w");
+    if (out == nullptr) {
+        ALOGE("%s: failed to fdopen", __FUNCTION__);
+        close(dupFd);
+        return Void();
+    }
 
     if (args.size() != 0) {
         fprintf(out,
@@ -145,6 +155,9 @@ Return<Result> SensorsSubHal::initialize(const sp<IHalProxyCallback>& halProxyCa
 }
 
 void SensorsSubHal::postEvents(const std::vector<Event>& events, bool wakeup) {
+    if (mCallback == nullptr) {
+        return;
+    }
     ScopedWakelock wakelock = mCallback->createScopedWakelock(wakeup);
     mCallback->postEvents(events, std::move(wakelock));
 }
