@@ -1,9 +1,3 @@
-# Camera
-ro.vendor.camera.res.       u:object_r:vendor_camera_prop:s0
-
-# FastRPC
-persist.vendor.fastrpc.hwid_version     u:object_r:vendor_adsprpc_prop:s0
-
 # Fingerprint
 persist.vendor.overlay.fp_model      u:object_r:vendor_fingerprint_prop:s0
 persist.vendor.overlay.fp_serial     u:object_r:vendor_fingerprint_prop:s0
