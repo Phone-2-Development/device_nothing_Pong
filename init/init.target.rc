@@ -62,9 +62,7 @@ on boot
     chown system system /sys/devices/platform/goodix_ts.0/edge_mode
     write /sys/devices/platform/goodix_ts.0/edge_mode 4
     chown system system /sys/devices/platform/goodix_ts.0/gesture/fod_en
-    write /sys/devices/platform/goodix_ts.0/gesture/fod_en 1
     chown system system /sys/devices/platform/goodix_ts.0/gesture/single_en
-    write /sys/devices/platform/goodix_ts.0/gesture/single_en 1
 
 on init && property:ro.boot.mode=charger
     wait_for_prop vendor.all.modules.ready 1
