@@ -52,7 +52,7 @@ on boot
     chmod 0640 /sys/module/msm_drm/parameters/dsi_display0
 
     chown media audio /sys/kernel/snd_card/card_state
-    chown system system /sys/class/qcom-battery/scenario_fcc
+    chown system system /sys/class/qcom-battery/charging_en
     chown system system /sys/class/qcom-battery/wireless_boost_en
 
 on post-fs-data
@@ -161,3 +161,7 @@ service charger /system/bin/charger
     group system graphics input
     capabilities SYS_BOOT
     seclabel u:r:charger:s0
+
+on property:sys.boot_completed=1
+    chown system system /sys/class/qcom-battery/charging_en
+    chown system system /sys/class/qcom-battery/wireless_boost_en
