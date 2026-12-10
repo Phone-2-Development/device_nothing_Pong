@@ -40,7 +40,6 @@ rq_stats.ko
 dcc_v2.ko
 smcinvoke_mod.ko
 microdump_collector.ko
-llcc_perfmon.ko
 smp2p_sleepstate.ko
 sensors_ssc.ko
 glink_pkt.ko
@@ -56,7 +55,6 @@ msm_show_epoch.ko
 eud.ko
 guestvm_loader.ko
 hyp_core_ctl.ko
-qbt_handler.ko
 qcom_soc_wdt.ko
 sys_pm_vx.ko
 msm_ext_display.ko
@@ -77,7 +75,6 @@ hvc_gunyah.ko
 msm_rng.ko
 frpc-adsprpc.ko
 rdbg.ko
-lt9611uxc.ko
 msm_kgsl.ko
 zram.ko
 hdcp.ko
@@ -103,8 +100,6 @@ phy-msm-snps-hs.ko
 phy-msm-snps-eusb2.ko
 dwc3-msm.ko
 cdc-wdm.ko
-ehset.ko
-lvstest.ko
 usb_f_diag.ko
 usb_f_qdss.ko
 usb_f_ccid.ko
@@ -115,11 +110,6 @@ repeater.ko
 repeater-i2c-eusb2.ko
 redriver.ko
 nb7vpq904m.ko
-atmel_mxt_ts.ko
-fts_tp.ko
-synaptics_dsx.ko
-nt36xxx-i2c.ko
-nt36xxx-spi.ko
 goodix_core.ko
 pm8941-pwrkey.ko
 goodix_fp.ko
@@ -143,13 +133,11 @@ qti_userspace_cdev.ko
 qti_cpufreq_cdev.ko
 qti_devfreq_cdev.ko
 btpower.ko
-bt_fm_slim.ko
 qcom_edac.ko
 qcom_lpm.ko
 sdhci-msm.ko
 leds-qti-flash.ko
 leds-qti-tri-led.ko
-leds-qpnp-vibrator-ldo.ko
 leds-aw20036.ko
 plh_vendor.ko
 gplaf_vendor.ko
