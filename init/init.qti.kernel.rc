@@ -8,7 +8,7 @@
 on early-init
     start vendor.modprobe
 
-    write /proc/sys/kernel/sched_boost 1
+    write /proc/sys/walt/sched_boost 1
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
 on init
@@ -61,6 +61,10 @@ service kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
 
 on property:sys.boot_completed=1
     write /dev/kmsg "Boot completed "
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/rt/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/rt/cpu.uclamp.min 30
     write /proc/sys/vm/page-cluster 0
     start kernel-boot
     start kernel-post-boot
