@@ -18,11 +18,11 @@
 #define ANDROID_HARDWARE_BIOMETRICS_FINGERPRINT_V2_3_BIOMETRICSFINGERPRINT_H
 
 #include <android/hardware/biometrics/fingerprint/2.3/IBiometricsFingerprint.h>
-#include <android/log.h>
 #include <hardware/hardware.h>
-#include <hidl/MQDescriptor.h>
 #include <hidl/Status.h>
 #include <log/log.h>
+
+#include <mutex>
 
 #include "fingerprint.h"
 
@@ -51,6 +51,7 @@ struct BiometricsFingerprint : public IBiometricsFingerprint {
 
     // Method to wrap legacy HAL with BiometricsFingerprint class
     static IBiometricsFingerprint* getInstance();
+    bool isValid() const { return mDevice != nullptr; }
 
     // Methods from ::android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprint
     // follow.
