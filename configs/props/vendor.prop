@@ -60,6 +60,9 @@ ro.bluetooth.a2dp_offload.supported=true
 ro.camera.enableCamera1MaxZsl=1
 vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 
+# Chipset
+ro.soc.manufacturer=QTI
+
 # Display
 debug.sf.high_fps_early_gl_phase_offset_ns=-2000000
 debug.sf.high_fps_early_phase_offset_ns=-4000000
@@ -95,9 +98,6 @@ vendor.display.enable_dpps_dynamic_fps=1
 vendor.display.enable_hdr10_gpu_target=1
 vendor.display.vds_allow_hwc=1
 
-# Chipset
-ro.soc.manufacturer=QTI
-
 # Graphics
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
@@ -115,7 +115,7 @@ ro.vendor.use_data_netmgrd=true
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
-# Radio & DPM
+# Radio, IMS & DPM
 persist.radio.multisim.config=dsds
 persist.vendor.dpm.vndr.feature=11
 persist.vendor.dpm.vndr.halservice.enable=1
@@ -128,9 +128,9 @@ persist.vendor.radio.sib16_support=1
 persist.vendor.rcs.singlereg.feature=1
 ro.telephony.default_network=26,26
 
-# Security & DRM
-ro.hardware.keystore_desede=true
+# Security
 ro.crypto.metadata_init_delete_all_keys.enabled=true
+ro.hardware.keystore_desede=true
 vendor.gatekeeper.disable_spu=true
 
 # Sensors
@@ -144,15 +144,18 @@ ro.incremental.enable=yes
 ro.usb.uvc.enabled=true
 sys.usb.mtp.batchcancel=1
 vendor.usb.controller=a600000.dwc3
-vendor.usb.product_string=Nothing Phone (2)
 vendor.usb.diag.func.name=ffs
 vendor.usb.dpl.inst.name=dpl
+vendor.usb.product_string=Nothing Phone (2)
 vendor.usb.qdss.inst.name=qdss_sw
 vendor.usb.rmnet.func.name=gsi
 vendor.usb.rmnet.inst.name=rmnet
 vendor.usb.rndis.func.name=gsi
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
+
+# Vendor
+ro.vendor.qti.va_odm.support=1
 
 # Wi-Fi
 wifi.aware.interface=wifi-aware0
