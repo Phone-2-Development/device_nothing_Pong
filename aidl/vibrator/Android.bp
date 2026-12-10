@@ -9,14 +9,12 @@ cc_library_shared {
         "Vibrator.cpp",
     ],
     shared_libs: [
-        "libcutils",
-        "libutils",
+        "libbase",
         "liblog",
-        "libqtivibratoreffect",
         "libbinder_ndk",
         "android.hardware.vibrator-V2-ndk",
     ],
-    export_include_dirs: ["include"]
+    export_include_dirs: ["include"],
 }
 
 cc_binary {
@@ -32,8 +30,6 @@ cc_binary {
         "service.cpp",
     ],
     shared_libs: [
-        "libcutils",
-        "libutils",
         "libbase",
         "libbinder_ndk",
         "android.hardware.vibrator-V2-ndk",
