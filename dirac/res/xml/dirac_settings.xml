@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/dirac_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="true"
+        android:key="dirac_enabled"
+        android:title="@string/dirac_enable_title" />
+
+    <ListPreference
+        android:defaultValue="MUSIC"
+        android:dependency="dirac_enabled"
+        android:entries="@array/dirac_speaker_preset_entries"
+        android:entryValues="@array/dirac_speaker_preset_values"
+        android:key="dirac_speaker_preset"
+        android:title="@string/dirac_speaker_preset_title"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:defaultValue="EXT_1"
+        android:dependency="dirac_enabled"
+        android:entries="@array/dirac_headset_preset_entries"
+        android:entryValues="@array/dirac_headset_preset_values"
+        android:key="dirac_headset_preset"
+        android:title="@string/dirac_headset_preset_title"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

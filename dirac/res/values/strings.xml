@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="dirac_title">Dirac Audio</string>
+    <string name="dirac_summary">Acoustic tuning and scene presets</string>
+    <string name="dirac_enable_title">Use Dirac Audio</string>
+    <string name="dirac_speaker_preset_title">Speaker scene</string>
+    <string name="dirac_headset_preset_title">Wired &amp; USB headset profile</string>
+    <string name="dirac_preset_music">Music</string>
+    <string name="dirac_preset_movie">Movie</string>
+    <string name="dirac_preset_game">Game</string>
+    <string name="dirac_preset_speech">Speech</string>
+    <string name="dirac_headset_1">Balanced</string>
+    <string name="dirac_headset_2">Dynamic</string>
+    <string name="dirac_headset_3">Warm</string>
+    <string name="dirac_headset_4">Clear</string>
+</resources>
