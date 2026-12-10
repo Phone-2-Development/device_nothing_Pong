@@ -1,0 +1,14 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "CameraReviewProxy",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}
