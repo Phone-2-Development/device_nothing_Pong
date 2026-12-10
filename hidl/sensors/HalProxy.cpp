@@ -496,7 +496,14 @@ void HalProxy::initializeSensorList() {
                     if (sensor.typeAsString == "android.sensor.wrist_tilt_gesture") {
                         sensor.type = V2_1::SensorType::PICK_UP_GESTURE;
                         sensor.typeAsString = SENSOR_STRING_TYPE_PICK_UP_GESTURE;
-                        ALOGV("Patched spacewar pickup sensor");
+                        sensor.minDelay = -1;
+                        sensor.maxDelay = 0;
+                        sensor.flags = (sensor.flags &
+                                        ~static_cast<uint32_t>(
+                                                V1_0::SensorFlagBits::MASK_REPORTING_MODE)) |
+                                       static_cast<uint32_t>(V1_0::SensorFlagBits::ONE_SHOT_MODE) |
+                                       static_cast<uint32_t>(V1_0::SensorFlagBits::WAKE_UP);
+                        ALOGV("Patched Pong pickup sensor");
                     }
 
                     mSensors[sensor.sensorHandle] = sensor;
