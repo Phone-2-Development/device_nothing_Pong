@@ -27,6 +27,7 @@
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
     <bool name="config_unplugTurnsOnScreen">true</bool>
     <bool name="config_powerDecoupleInteractiveModeFromDisplay">false</bool>
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
 
     <!-- Brightness & auto-brightness (stock Pong) -->
     <bool name="config_automatic_brightness_available">true</bool>
