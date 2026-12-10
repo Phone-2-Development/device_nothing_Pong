@@ -1,6 +1,5 @@
 # Battery
 genfscon sysfs /class/qcom-battery/wireless_boost_en    u:object_r:vendor_sysfs_wireless:s0
-genfscon sysfs /class/qcom-battery/wls_reverse_status   u:object_r:vendor_sysfs_wireless:s0
 
 # Display
 genfscon sysfs /panel_feature/hbm_mode  u:object_r:sysfs_livedisplay_tuneable:s0
