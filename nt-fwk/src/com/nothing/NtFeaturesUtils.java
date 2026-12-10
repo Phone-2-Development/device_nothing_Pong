@@ -13,6 +13,9 @@ import java.util.BitSet;
 
 public class NtFeaturesUtils {
 
+    public static final int NTF_QCOM = 0x3b;
+    public static final int NTF_PONG = 0x3e;
+
     private static final BitSet sFeatures;
 
     static {
