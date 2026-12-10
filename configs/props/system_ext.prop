@@ -20,10 +20,6 @@ persist.vendor.dpm.feature=11
 media.stagefright.thumbnail.prefer_hw_codecs=true
 ro.media.recorder-max-base-layer-fps=60
 
-# Netmgr
-persist.vendor.data.mode=concurrent
-ro.vendor.use_data_netmgrd=true
-
 # Nothing feature
 ro.build.nothing.feature.base=0x14245b9fff
 ro.build.nothing.feature.diff.device.Pong=0x3d1a42000
