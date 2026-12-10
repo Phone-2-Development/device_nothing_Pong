@@ -39,6 +39,10 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system_ext/etc/permissions/privapp-permissions-NTCamera.xml': blob_fixup()
+        .regex_replace(r'.*mediatek\.permission\.ACCESS_APU_SYS.*\n', ''),
+    'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
+        .add_needed('libofflineproc_shim.so'),
     (
         'vendor/bin/cnd',
         'vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti',
@@ -105,6 +109,13 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf'),
     'vendor/lib64/libcamximageformatutils.so': blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V2-ndk_platform.so', 'vendor.qti.hardware.display.config-V2-ndk.so'),
+    (
+        'vendor/lib64/libntofflinepostproc.so',
+        'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so',
+    ): blob_fixup()
+        .replace_needed('vendor.qti.hardware.camera.postproc@1.0.so', 'vendor.qti.hardware.camera.postproc@1.0-nt.so'),
+    'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-nt.so': blob_fixup()
+        .fix_soname(),
     'vendor/lib64/libmorpho_video_stabilizer.so': blob_fixup()
         .add_needed('libutils.so'),
     (
