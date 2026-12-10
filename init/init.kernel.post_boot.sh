@@ -40,13 +40,34 @@ function configure_memory_parameters() {
     echo 11584 > /proc/sys/vm/min_free_kbytes
 }
 
-configure_memory_parameters
+function configure_sleep_and_socinfo() {
+    # Sleep / LPM
+    echo s2idle > /sys/power/mem_sleep
+    echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
+
+    # Report build info to socinfo
+    if [ -f /sys/devices/soc0/select_image ]; then
+        image_version="10:$(getprop ro.build.id):$(getprop ro.build.version.incremental)"
+        image_variant="$(getprop ro.product.name)-$(getprop ro.build.type)"
+        oem_version="$(getprop ro.build.version.codename)"
+        echo 10 > /sys/devices/soc0/select_image
+        echo $image_version > /sys/devices/soc0/image_version
+        echo $image_variant > /sys/devices/soc0/image_variant
+        echo $oem_version > /sys/devices/soc0/image_crm_version
+    fi
+}
 
 bootmode=$(getprop ro.bootmode)
-if [ "$bootmode" != "charger" ]; then
-    if [ "$(cat /sys/devices/system/cpu/cpu7/online)" = "0" ]; then
-        echo 1 > /sys/devices/system/cpu/cpu7/online
-    fi
+if [ "$bootmode" = "charger" ]; then
+    configure_sleep_and_socinfo
+    setprop vendor.post_boot.parsed 1
+    exit 0
+fi
+
+configure_memory_parameters
+
+if [ "$(cat /sys/devices/system/cpu/cpu7/online)" = "0" ]; then
+    echo 1 > /sys/devices/system/cpu/cpu7/online
 fi
 
 # Core control parameters for gold
@@ -186,19 +207,6 @@ for qosgold in $bus_dcvs/DDRQOS/*gold; do
     echo 50 > $qosgold/ipm_ceil
 done
 
-# Sleep / LPM
-echo s2idle > /sys/power/mem_sleep
-echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
-
-# Report build info to socinfo
-if [ -f /sys/devices/soc0/select_image ]; then
-    image_version="10:$(getprop ro.build.id):$(getprop ro.build.version.incremental)"
-    image_variant="$(getprop ro.product.name)-$(getprop ro.build.type)"
-    oem_version="$(getprop ro.build.version.codename)"
-    echo 10 > /sys/devices/soc0/select_image
-    echo $image_version > /sys/devices/soc0/image_version
-    echo $image_variant > /sys/devices/soc0/image_variant
-    echo $oem_version > /sys/devices/soc0/image_crm_version
-fi
+configure_sleep_and_socinfo
 
 setprop vendor.post_boot.parsed 1
