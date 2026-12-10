@@ -7,9 +7,6 @@
 /mnt/vendor/persist/goodix(/.*)?                                                       u:object_r:vendor_persist_goodix_file:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.nt\.pong       u:object_r:hal_fingerprint_default_exec:s0
 
-# LiveDisplay
-/vendor/bin/hw/vendor\.lineage\.livedisplay-service\.nt\.pong    u:object_r:hal_lineage_livedisplay_qti_exec:s0
-
 # NFC
 /dev/pn553     u:object_r:nfc_device:s0
 
