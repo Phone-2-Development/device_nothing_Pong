@@ -1,5 +1,26 @@
-libOpenCL.so
+libqti-perfd-client.so
 libadsprpc.so
 libcdsprpc.so
-libqti-perfd-client.so
 libsdsprpc.so
+libfastcvopt.so
+libOpenCL.so
+libarcsoft_beautyshot.so 64
+libarcsoft_singlecam_bokeh.so 64
+libarcsoft_hdr_detection.so 64
+libarcsoft_aiscenedetection.so 64
+libarcsoft_portrait_distortion_correction.so 64
+libarcsoft_high_dynamic_range.so 64
+libarcsoft_dualcam_refocus_image.so 64
+libarcsoft_dualcam_refocus_video.so 64
+libarcsoft_qnnhtp.so 64
+libsuperresolution_raw.arcsoft.so 64
+libQnnHtp.so 64
+libQnnHtpV69Stub.so 64
+libmorpho_RawDeepDenoise.so 64
+libarcsoft_t_hdr_raw.so 64
+libarcsoft_t_hdr_raw_front.so 64
+libarcsoft_turbo_fusion_raw_super_night.so 64
+libarcsoft_turbo_fusion_raw_portrait_super_night.so 64
+libarcsoft_facialrestoration.so 64
+libalCFR.so
+libmouth_mask_detection.arcsoft.so 64
