@@ -5,51 +5,80 @@
             <nits>2.0</nits>
         </point>
         <point>
-            <value>0.02442</value>
+            <value>0.024510</value>
             <nits>2.6</nits>
         </point>
         <point>
-            <value>0.131868</value>
+            <value>0.132353</value>
             <nits>10.0</nits>
         </point>
         <point>
-            <value>0.2967</value>
+            <value>0.297794</value>
             <nits>50.0</nits>
         </point>
         <point>
-            <value>0.41465</value>
+            <value>0.416176</value>
             <nits>100.0</nits>
         </point>
         <point>
-            <value>0.5707</value>
+            <value>0.572794</value>
             <nits>200.0</nits>
         </point>
         <point>
-            <value>0.6908</value>
+            <value>0.693382</value>
             <nits>300.0</nits>
         </point>
         <point>
-            <value>0.858364</value>
+            <value>0.861520</value>
             <nits>490.0</nits>
         </point>
         <point>
-            <value>0.99634</value>
+            <value>1.0</value>
             <nits>980.0</nits>
         </point>
-        <point>
-            <value>1.0</value>
-            <nits>1440.0</nits>
-        </point>
     </screenBrightnessMap>
+    <thermalThrottling>
+        <brightnessThrottlingMap id="default">
+            <brightnessThrottlingPoint>
+                <thermalStatus>critical</thermalStatus>
+                <brightness>0.861520</brightness>
+            </brightnessThrottlingPoint>
+        </brightnessThrottlingMap>
+    </thermalThrottling>
     <highBrightnessMode enabled="true">
-        <transitionPoint>0.858364</transitionPoint>
+        <transitionPoint>0.861520</transitionPoint>
         <minimumLux>6000.0</minimumLux>
         <timing>
-            <timeWindowSecs>0</timeWindowSecs>
-            <timeMaxSecs>0</timeMaxSecs>
-            <timeMinSecs>0</timeMinSecs>
+            <timeWindowSecs>1800</timeWindowSecs>
+            <timeMaxSecs>300</timeMaxSecs>
+            <timeMinSecs>60</timeMinSecs>
         </timing>
-        <thermalStatusLimit>critical</thermalStatusLimit>
         <minimumHdrPercentOfScreen>0.4</minimumHdrPercentOfScreen>
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.0</sdrNits>
+                <hdrRatio>4.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>100.0</sdrNits>
+                <hdrRatio>4.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>200.0</sdrNits>
+                <hdrRatio>3.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>300.0</sdrNits>
+                <hdrRatio>2.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>400.0</sdrNits>
+                <hdrRatio>2.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>490.0</sdrNits>
+                <hdrRatio>2.0</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
 </displayConfiguration>
