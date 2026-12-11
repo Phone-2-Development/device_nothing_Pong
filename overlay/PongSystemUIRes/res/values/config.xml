@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    SPDX-FileCopyrightText: The LineageOS Project
-    SPDX-License-Identifier: Apache-2.0
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <bool name="config_vibrateOnIconAnimation">true</bool>
-    <dimen name="keyguard_indication_margin_bottom">320px</dimen>
-    <dimen name="physical_power_button_center_screen_location_y">1009px</dimen>
-    <item name="pixel_pitch" format="float" type="dimen">64.4</item>
-    <dimen name="status_bar_padding_end">45px</dimen>
-    <dimen name="status_bar_padding_start">45px</dimen>
-    <dimen name="status_bar_padding_top">20px</dimen>
+    <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
+
+    <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
+     vibrator is capable of subtle vibrations -->
+    <bool name="config_vibrateOnIconAnimation">true</bool>
 </resources>
