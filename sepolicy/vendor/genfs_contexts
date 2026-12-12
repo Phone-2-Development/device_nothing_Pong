@@ -7,6 +7,13 @@ genfscon sysfs /panel_feature/hbm_mode  u:object_r:sysfs_livedisplay_tuneable:s0
 # Fingerprint
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui     u:object_r:vendor_sysfs_fingerprint:s0
 
+# Glyph
+genfscon sysfs /devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/all_white_brightness u:object_r:vendor_sysfs_glyph:s0
+genfscon sysfs /devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/frame_brightness     u:object_r:vendor_sysfs_glyph:s0
+genfscon sysfs /devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/operating_mode       u:object_r:vendor_sysfs_glyph:s0
+genfscon sysfs /devices/platform/soc/994000.i2c/i2c-0/0-003a/leds/led_strips/single_brightness    u:object_r:vendor_sysfs_glyph:s0
+genfscon sysfs /class/qcom-battery/wls_reverse_status                                         u:object_r:vendor_sysfs_glyph_powershare:s0
+
 # Sensors
 genfscon sysfs /devices/platform/goodix_ts.0/fp_state           u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/goodix_ts.0/gesture/touch_data u:object_r:vendor_sysfs_sensors:s0
