@@ -5,6 +5,7 @@ genfscon sysfs /class/qcom-battery/wireless_boost_en    u:object_r:vendor_sysfs_
 genfscon sysfs /panel_feature/hbm_mode  u:object_r:sysfs_livedisplay_tuneable:s0
 
 # Fingerprint
+genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui           u:object_r:vendor_sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui     u:object_r:vendor_sysfs_fingerprint:s0
 
 # Glyph

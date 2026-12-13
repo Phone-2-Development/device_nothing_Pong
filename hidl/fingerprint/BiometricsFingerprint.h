@@ -22,7 +22,9 @@
 #include <hidl/Status.h>
 #include <log/log.h>
 
+#include <condition_variable>
 #include <mutex>
+#include <thread>
 
 #include "fingerprint.h"
 
@@ -83,9 +85,24 @@ struct BiometricsFingerprint : public IBiometricsFingerprint {
     static FingerprintAcquiredInfo VendorAcquiredFilter(int32_t error, int32_t* vendorCode);
     static BiometricsFingerprint* sInstance;
 
+    void startFodWaitLoop();
+    void stopFodWaitLoop();
+    void fodWaitLoop();
+    void wakeFodWaitLoop();
+    void sendGoodixFingerLocked(bool down);
+
     std::mutex mClientCallbackMutex;
     sp<IBiometricsFingerprintClientCallback> mClientCallback;
     fingerprint_device_t* mDevice;
+
+    std::mutex mFingerMutex;
+    std::condition_variable mFingerCv;
+    std::thread mFodThread;
+    int mFodUiFd;
+    int mWakePipeFd[2];
+    bool mStopFodThread;
+    bool mFingerDown;
+    bool mGoodixFingerDown;
 };
 
 }  // namespace implementation
