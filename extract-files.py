@@ -41,6 +41,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'system_ext/lib64/libwfdcommonutils.so': blob_fixup()
+        .remove_needed('libheif.so'),
     'system_ext/etc/init/wfdservice.rc': blob_fixup()
         .regex_replace(r'service wfdservice /system_ext/bin/wfdservice[\s\S]*?oneshot\n\n', '')
         .regex_replace(r'\b(start|stop) wfdservice\b', r'\1 wfdservice64'),
