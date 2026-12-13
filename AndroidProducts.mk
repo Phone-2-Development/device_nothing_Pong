@@ -4,4 +4,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-	$(LOCAL_DIR)/lineage_Pong.mk
+	$(LOCAL_DIR)/custom_Pong.mk
