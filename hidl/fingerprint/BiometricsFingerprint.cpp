@@ -18,11 +18,17 @@
 #include "BiometricsFingerprint.h"
 
 #include <android-base/file.h>
+#include <errno.h>
+#include <fcntl.h>
 #include <hardware/hardware.h>
 #include <hardware/hw_auth_token.h>
 #include <inttypes.h>
+#include <poll.h>
 #include <unistd.h>
 
+#include <chrono>
+
+#define FOD_UI_PATH "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui"
 #define FOD_HBM_PATH "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/force_fod_ui"
 
 namespace android {
@@ -34,9 +40,37 @@ namespace implementation {
 
 namespace {
 
+constexpr int kFodUiWaitTimeoutMs = 500;
+
 void setFodHbm(bool status) {
     if (!android::base::WriteStringToFile(status ? "1" : "0", FOD_HBM_PATH)) {
         ALOGE("Failed to write %s to %s", status ? "1" : "0", FOD_HBM_PATH);
+    }
+}
+
+bool readBool(int fd) {
+    if (fd < 0) {
+        return false;
+    }
+    if (lseek(fd, 0, SEEK_SET) < 0) {
+        ALOGE("Failed to seek fod_ui fd: %d", errno);
+        return false;
+    }
+    char c = '0';
+    ssize_t rc = TEMP_FAILURE_RETRY(read(fd, &c, sizeof(c)));
+    if (rc != 1) {
+        ALOGE("Failed to read fod_ui fd: %zd", rc);
+        return false;
+    }
+    return c != '0';
+}
+
+void drainPipeFd(int fd) {
+    if (fd < 0) {
+        return;
+    }
+    char buf[32];
+    while (TEMP_FAILURE_RETRY(read(fd, buf, sizeof(buf))) > 0) {
     }
 }
 
@@ -49,17 +83,27 @@ using RequestStatus = android::hardware::biometrics::fingerprint::V2_1::RequestS
 
 BiometricsFingerprint* BiometricsFingerprint::sInstance = nullptr;
 
-BiometricsFingerprint::BiometricsFingerprint() : mClientCallback(nullptr), mDevice(nullptr) {
+BiometricsFingerprint::BiometricsFingerprint()
+    : mClientCallback(nullptr),
+      mDevice(nullptr),
+      mFodUiFd(-1),
+      mWakePipeFd{-1, -1},
+      mStopFodThread(false),
+      mFingerDown(false),
+      mGoodixFingerDown(false) {
     sInstance = this;  // keep track of the most recent instance
     mDevice = openHal();
     if (!mDevice) {
         ALOGE("Can't open HAL module");
+    } else {
+        startFodWaitLoop();
     }
 }
 
 BiometricsFingerprint::~BiometricsFingerprint() {
     ALOGV("~BiometricsFingerprint()");
     setFodHbm(false);
+    stopFodWaitLoop();
     if (mDevice == nullptr) {
         ALOGE("No valid device");
         return;
@@ -180,8 +224,14 @@ Return<RequestStatus> BiometricsFingerprint::enroll(const hidl_array<uint8_t, 69
 Return<RequestStatus> BiometricsFingerprint::postEnroll() {
     setFodHbm(false);
     if (!mDevice) return RequestStatus::SYS_UNKNOWN;
-    if (mDevice->goodixExtCmd) {
-        mDevice->goodixExtCmd(mDevice, 0, 0);
+    {
+        std::lock_guard<std::mutex> lock(mFingerMutex);
+        mFingerDown = false;
+        wakeFodWaitLoop();
+        mGoodixFingerDown = false;
+        if (mDevice->goodixExtCmd) {
+            mDevice->goodixExtCmd(mDevice, 0, 0);
+        }
     }
     return ErrorFilter(mDevice->post_enroll(mDevice));
 }
@@ -194,8 +244,14 @@ Return<uint64_t> BiometricsFingerprint::getAuthenticatorId() {
 Return<RequestStatus> BiometricsFingerprint::cancel() {
     setFodHbm(false);
     if (!mDevice) return RequestStatus::SYS_UNKNOWN;
-    if (mDevice->goodixExtCmd) {
-        mDevice->goodixExtCmd(mDevice, 0, 0);
+    {
+        std::lock_guard<std::mutex> lock(mFingerMutex);
+        mFingerDown = false;
+        wakeFodWaitLoop();
+        mGoodixFingerDown = false;
+        if (mDevice->goodixExtCmd) {
+            mDevice->goodixExtCmd(mDevice, 0, 0);
+        }
     }
     return ErrorFilter(mDevice->cancel(mDevice));
 }
@@ -390,6 +446,134 @@ void BiometricsFingerprint::notify(const fingerprint_msg_t* msg) {
     }
 }
 
+void BiometricsFingerprint::startFodWaitLoop() {
+    mFodUiFd = TEMP_FAILURE_RETRY(open(FOD_UI_PATH, O_RDONLY | O_CLOEXEC));
+    if (mFodUiFd < 0) {
+        ALOGE("Failed to open %s: %d", FOD_UI_PATH, errno);
+        return;
+    }
+
+    if (pipe2(mWakePipeFd, O_CLOEXEC | O_NONBLOCK) < 0) {
+        ALOGE("Failed to create FOD wake pipe: %d", errno);
+        close(mFodUiFd);
+        mFodUiFd = -1;
+        mWakePipeFd[0] = -1;
+        mWakePipeFd[1] = -1;
+        return;
+    }
+
+    readBool(mFodUiFd);
+    mFodThread = std::thread(&BiometricsFingerprint::fodWaitLoop, this);
+}
+
+void BiometricsFingerprint::stopFodWaitLoop() {
+    {
+        std::lock_guard<std::mutex> lock(mFingerMutex);
+        mStopFodThread = true;
+        mFingerDown = false;
+        wakeFodWaitLoop();
+    }
+    if (mFodThread.joinable()) {
+        mFodThread.join();
+    }
+    if (mFodUiFd >= 0) {
+        close(mFodUiFd);
+        mFodUiFd = -1;
+    }
+    if (mWakePipeFd[0] >= 0) {
+        close(mWakePipeFd[0]);
+        mWakePipeFd[0] = -1;
+    }
+    if (mWakePipeFd[1] >= 0) {
+        close(mWakePipeFd[1]);
+        mWakePipeFd[1] = -1;
+    }
+}
+
+void BiometricsFingerprint::wakeFodWaitLoop() {
+    if (mWakePipeFd[1] >= 0) {
+        char c = '1';
+        TEMP_FAILURE_RETRY(write(mWakePipeFd[1], &c, sizeof(c)));
+    }
+    mFingerCv.notify_all();
+}
+
+void BiometricsFingerprint::sendGoodixFingerLocked(bool down) {
+    if (mGoodixFingerDown == down) {
+        return;
+    }
+    mGoodixFingerDown = down;
+    if (mDevice && mDevice->goodixExtCmd) {
+        mDevice->goodixExtCmd(mDevice, down ? 1 : 0, 0);
+    }
+}
+
+void BiometricsFingerprint::fodWaitLoop() {
+    std::unique_lock<std::mutex> lock(mFingerMutex);
+
+    while (!mStopFodThread) {
+        mFingerCv.wait(lock, [&] {
+            return mStopFodThread || (mFingerDown && !mGoodixFingerDown);
+        });
+        if (mStopFodThread) {
+            break;
+        }
+
+        drainPipeFd(mWakePipeFd[0]);
+        if (readBool(mFodUiFd)) {
+            sendGoodixFingerLocked(true);
+            continue;
+        }
+
+        const auto deadline =
+                std::chrono::steady_clock::now() + std::chrono::milliseconds(kFodUiWaitTimeoutMs);
+
+        while (!mStopFodThread && mFingerDown && !mGoodixFingerDown) {
+            auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(
+                    deadline - std::chrono::steady_clock::now());
+            if (remaining.count() <= 0) {
+                ALOGW("Timed out waiting for fod_ui; triggering capture");
+                sendGoodixFingerLocked(true);
+                break;
+            }
+
+            struct pollfd polls[2] = {
+                    {.fd = mWakePipeFd[0], .events = POLLIN, .revents = 0},
+                    {.fd = mFodUiFd, .events = POLLERR | POLLPRI, .revents = 0},
+            };
+
+            lock.unlock();
+            int rc = TEMP_FAILURE_RETRY(poll(polls, 2, static_cast<int>(remaining.count())));
+            lock.lock();
+
+            if (polls[0].revents & POLLIN) {
+                drainPipeFd(mWakePipeFd[0]);
+            }
+
+            if (mStopFodThread || !mFingerDown || mGoodixFingerDown) {
+                break;
+            }
+
+            if (rc < 0) {
+                ALOGE("Failed to poll %s: %d", FOD_UI_PATH, errno);
+                sendGoodixFingerLocked(true);
+                break;
+            }
+
+            if (rc == 0) {
+                ALOGW("Timed out waiting for fod_ui; triggering capture");
+                sendGoodixFingerLocked(true);
+                break;
+            }
+
+            if ((polls[1].revents & (POLLPRI | POLLERR)) && readBool(mFodUiFd)) {
+                sendGoodixFingerLocked(true);
+                break;
+            }
+        }
+    }
+}
+
 Return<bool> BiometricsFingerprint::isUdfps(uint32_t /* sensorId */) {
     return true;
 }
@@ -397,17 +581,22 @@ Return<bool> BiometricsFingerprint::isUdfps(uint32_t /* sensorId */) {
 Return<void> BiometricsFingerprint::onFingerDown(uint32_t /* x */, uint32_t /* y */,
                                                  float /* minor */, float /* major */) {
     setFodHbm(true);
-    if (mDevice && mDevice->goodixExtCmd) {
-        mDevice->goodixExtCmd(mDevice, 1, 0);
+    std::lock_guard<std::mutex> lock(mFingerMutex);
+    mFingerDown = true;
+    if (mFodUiFd < 0 || !mFodThread.joinable() || readBool(mFodUiFd)) {
+        sendGoodixFingerLocked(true);
+    } else {
+        mFingerCv.notify_one();
     }
     return Void();
 }
 
 Return<void> BiometricsFingerprint::onFingerUp() {
     setFodHbm(false);
-    if (mDevice && mDevice->goodixExtCmd) {
-        mDevice->goodixExtCmd(mDevice, 0, 0);
-    }
+    std::lock_guard<std::mutex> lock(mFingerMutex);
+    mFingerDown = false;
+    wakeFodWaitLoop();
+    sendGoodixFingerLocked(false);
     return Void();
 }
 
