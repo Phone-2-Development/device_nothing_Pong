@@ -95,7 +95,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/init_thermal-engine-v2.rc': blob_fixup()
         .regex_replace(r'\n# jay\.fan[\s\S]*', '\n'),
     'vendor/etc/media_codecs_cape.xml': blob_fixup()
-        .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n', ''),
+        .regex_replace('.*media_codecs_(c2_audio|google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
         .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
     'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
@@ -103,13 +103,6 @@ blob_fixups: blob_fixups_user_type = {
             r'(<Config\s+Id="(0x0000(?:1080|1087|1098|1099|109A))"([^>]*?Target="taro,cape,ukee"[^>]*?)\s+Fps="90"([^>]*?)/>)',
             r'\1\n        <Config\n            Id="\2"\3\4/>',
         ),
-    'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
-        .add_line_if_missing('fsetxattr: 1')
-        .add_line_if_missing('sched_getaffinity: 1')
-        .add_line_if_missing('sched_setaffinity: 1')
-        .add_line_if_missing('sendmsg: 1')
-        .add_line_if_missing('setsockopt: 1')
-        .add_line_if_missing('uname: 1'),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('fsetxattr: 1')
         .add_line_if_missing('sendmsg: 1')
