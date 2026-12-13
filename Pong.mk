@@ -245,10 +245,6 @@ $(call soong_config_set,livedisplay_sysfs,se_path,/sys/panel_feature/hbm_mode)
 PRODUCT_PACKAGES += \
     libpalclient
 
-PRODUCT_COPY_FILES += \
-    hardware/qcom-caf/sm8450/audio/primary-hal/configs/common/codec2/media_codecs_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_audio.xml \
-    hardware/qcom-caf/sm8450/audio/primary-hal/configs/common/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
-
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.nxp \
