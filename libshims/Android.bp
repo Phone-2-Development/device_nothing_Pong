@@ -10,3 +10,17 @@ cc_library_shared {
     compile_multilib: "64",
     system_ext_specific: true,
 }
+
+cc_library_shared {
+    name: "libwfdmmsrc_shim",
+    srcs: ["libwfdmmsrc_shim.cpp"],
+    shared_libs: [
+        "libbinder",
+        "libgui",
+        "liblog",
+        "libui",
+        "libutils",
+    ],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}
