@@ -50,6 +50,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\b(start|stop) wfdservice\b', r'\1 wfdservice64'),
     'system_ext/etc/permissions/privapp-permissions-NTCamera.xml': blob_fixup()
         .regex_replace(r'.*mediatek\.permission\.ACCESS_APU_SYS.*\n', ''),
+    'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
+        .add_line_if_missing('lseek: 1'),
     'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
         .add_needed('libofflineproc_shim.so'),
     'system_ext/lib64/libwfdavenhancements.so': blob_fixup()
