@@ -52,6 +52,15 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'.*mediatek\.permission\.ACCESS_APU_SYS.*\n', ''),
     'system_ext/lib64/libofflineproc_jni.so': blob_fixup()
         .add_needed('libofflineproc_shim.so'),
+    'system_ext/lib64/libwfdavenhancements.so': blob_fixup()
+        .sig_replace(
+            'a5 c8 42 f9 e1 03 16 2a e2 03 17 aa e3 03 1f aa e4 03 1f aa 00 01 3f d6',
+            'a3 c8 42 f9 e1 03 16 2a e2 03 17 aa 1f 20 03 d5 1f 20 03 d5 00 01 3f d6',
+        )
+        .sig_replace(
+            'a5 c8 42 f9 e1 03 14 2a e2 03 1a aa e3 03 1f aa e4 03 1f aa 00 01 3f d6',
+            'a3 c8 42 f9 e1 03 14 2a e2 03 1a aa 1f 20 03 d5 1f 20 03 d5 00 01 3f d6',
+        ),
     'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
         .add_needed('libaudiobase.so')
         .add_needed('libgui_shim.so'),
