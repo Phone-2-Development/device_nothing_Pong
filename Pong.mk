@@ -272,7 +272,6 @@ PRODUCT_PACKAGES += \
     PongCarrierConfigRes \
     PongFrameworksRes \
     PongLineageSDKRes \
-    PongLineageSettingsProviderRes \
     PongNfcRes \
     PongSettingsProviderRes \
     PongSettingsRes \
