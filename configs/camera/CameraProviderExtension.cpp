@@ -6,11 +6,13 @@
 
 #include "CameraProviderExtension.h"
 
+#include <algorithm>
 #include <fstream>
 
 #define TORCH_BRIGHTNESS "brightness"
-#define TORCH_MAX_BRIGHTNESS "max_brightness"
-#define TOGGLE_SWITCH "/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-02/c42d000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:switch_0/brightness"
+#define TOGGLE_SWITCH "/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-02/c42d000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:switch_2/brightness"
+#define TOGGLE_SWITCH_TRIGGER "/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-02/c42d000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:switch_2/trigger"
+#define SWITCH_TRIGGER_NAME "switch2_trigger"
 
 static std::string kTorchLedPaths[] = {
         "/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-02/c42d000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:torch_0",
@@ -51,18 +53,25 @@ int32_t getTorchMaxStrengthLevelExt() {
 }
 
 int32_t getTorchStrengthLevelExt() {
-    // We write same value in the both LEDs,
-    // so get from one.
+    if (get(TOGGLE_SWITCH, 0) == 0)
+        return getTorchDefaultStrengthLevelExt();
+
     auto node = kTorchLedPaths[0] + "/" + TORCH_BRIGHTNESS;
-    return get(node, 0);
+    return std::clamp(get(node, 0) * 2, 1, getTorchMaxStrengthLevelExt());
 }
 
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
-    set(TOGGLE_SWITCH, 0);
+    if (!enabled) {
+        if (get(TOGGLE_SWITCH, 1) != 0)
+            set(TOGGLE_SWITCH, 0);
+        set(TOGGLE_SWITCH_TRIGGER, SWITCH_TRIGGER_NAME);
+        return;
+    }
+
+    const int32_t level = std::max(torchStrength, 2);
     for (auto& path : kTorchLedPaths) {
         auto node = path + "/" + TORCH_BRIGHTNESS;
-        set(node, torchStrength);
+        set(node, level);
     }
-    if (enabled)
-        set(TOGGLE_SWITCH, 255);
+    set(TOGGLE_SWITCH, 255);
 }
