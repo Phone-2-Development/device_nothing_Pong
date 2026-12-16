@@ -67,7 +67,6 @@ vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.chall
 ro.soc.manufacturer=QTI
 
 # Display
-debug.renderengine.backend=skiavkthreaded
 debug.sf.early_gl_phase_offset_ns=2000000
 debug.sf.early_phase_offset_ns=4000000
 debug.sf.high_fps_early_gl_phase_offset_ns=-6000000
