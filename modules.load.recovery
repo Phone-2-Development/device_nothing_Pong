@@ -119,6 +119,7 @@ msm_performance.ko
 qpnp-pbs.ko
 fsa4480-i2c.ko
 msm_show_epoch.ko
+eud.ko
 qcom_soc_wdt.ko
 sys_pm_vx.ko
 msm_ext_display.ko
