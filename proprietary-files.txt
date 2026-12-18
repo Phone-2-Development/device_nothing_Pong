@@ -940,6 +940,10 @@ vendor/lib64/libthermalclient.so
 vendor/lib64/vendor.qti.memory.pasrmanager@1.0.so
 vendor/lib64/vendor.qti.memory.pasrmanager@1.1.so
 
+# QSPA 
+system_ext/etc/init/qspa_system.rc
+system_ext/etc/qspa/qspa_default.rc
+
 # QSEE
 vendor/bin/qseecomd
 vendor/etc/init/qseecomd.rc
