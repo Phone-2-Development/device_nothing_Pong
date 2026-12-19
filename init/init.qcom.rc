@@ -62,8 +62,6 @@ on boot
     chown media audio /sys/kernel/aud_dev/state
     chown media audio /sys/kernel/snd_card/card_state
     chown system system /sys/kernel/boot_slpi/ssr
-    chown system system /sys/class/qcom-battery/charging_en
-    chown system system /sys/class/qcom-battery/wireless_boost_en
 
 on post-fs-data
     mkdir /data/vendor/ssrdump 0770 root system
@@ -173,6 +171,10 @@ service charger /system/bin/charger
     group system graphics input
     capabilities SYS_BOOT
     seclabel u:r:charger:s0
+
+on property:sys.boot_completed=1
+    chown system system /sys/class/qcom-battery/charging_en
+    chown system system /sys/class/qcom-battery/wireless_boost_en
 
 on property:vendor.media.target_variant=*
     setprop ro.media.xml_variant.codecs ${vendor.media.target_variant}
