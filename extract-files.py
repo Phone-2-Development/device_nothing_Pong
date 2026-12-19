@@ -119,6 +119,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/etc/init/init_thermal-engine-v2.rc': blob_fixup()
         .regex_replace(r'\n# jay\.fan[\s\S]*', '\n'),
+    'vendor/etc/init/vendor.sensors.qti.rc': blob_fixup()
+        .regex_replace(r'\n\nservice vendor-sensor-sh[\s\S]*', '\n'),
     'vendor/etc/media_codecs_cape.xml': blob_fixup()
         .regex_replace('.*media_codecs_(c2_audio|google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n', ''),
     'vendor/etc/msm_irqbalance.conf': blob_fixup()
