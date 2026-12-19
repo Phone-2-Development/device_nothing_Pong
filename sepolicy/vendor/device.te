@@ -1,1 +1,2 @@
 type fingerprint_device, dev_type;
+type vendor_glyph_device, dev_type;
