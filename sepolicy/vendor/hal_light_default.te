@@ -1,0 +1,2 @@
+allow hal_light_default vendor_glyph_device:chr_file rw_file_perms;
+allow hal_light_default vendor_sysfs_glyph:file rw_file_perms;
