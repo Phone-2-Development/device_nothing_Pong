@@ -1,0 +1,9 @@
+on early-boot
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
+
+service vendor.light-default /vendor/bin/hw/android.hardware.light-service.pong
+    class hal
+    user system
+    group system
+    shutdown critical
