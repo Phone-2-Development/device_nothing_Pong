@@ -273,7 +273,6 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     PongCarrierConfigRes \
     PongFrameworksRes \
-    PongLineageSDKRes \
     PongNfcRes \
     PongSettingsProviderRes \
     PongSettingsRes \
