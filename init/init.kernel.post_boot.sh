@@ -22,7 +22,7 @@ function configure_read_ahead_kb_values() {
     dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e sd)
     for dm in $dmpts; do
         if [ $(cat $(dirname $dm)/../removable) -eq 0 ]; then
-            echo 256 > $dm
+            echo 128 > $dm
         fi
     done
 }
