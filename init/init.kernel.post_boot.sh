@@ -101,6 +101,7 @@ echo 10 10 10 10 10 10 10 95 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_busy_pct
 echo 5000000 5000000 5000000 5000000 5000000 5000000 5000000 2000000 > /proc/sys/walt/sched_util_busy_hyst_cpu_ns
 echo 255 > /proc/sys/walt/sched_util_busy_hysteresis_enable_cpus
 echo 15 15 15 15 15 15 15 15 > /proc/sys/walt/sched_util_busy_hyst_cpu_util
+echo 1 > /proc/sys/walt/sched_conservative_pl
 echo 325 > /proc/sys/walt/walt_low_latency_task_threshold
 
 # Cpuset parameters
@@ -121,9 +122,8 @@ echo 1804800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
 
 # Input boost
-echo 1324800 0 0 0 1766400 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-echo 180 > /proc/sys/walt/input_boost/input_boost_ms
-echo 1 > /proc/sys/walt/input_boost/sched_boost_on_input
+echo 1132800 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+echo 100 > /proc/sys/walt/input_boost/input_boost_ms
 
 # Gold cluster governor
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
