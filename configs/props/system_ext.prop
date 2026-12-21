@@ -34,6 +34,9 @@ telephony.active_modems.max_count=2
 # SSR
 persist.vendor.ssr.restart_level=ALL_ENABLE
 
+# Storage
+persist.sys.fuse.passthrough.enable=true
+
 # Vendor
 ro.vendor.qti.va_aosp.support=1
 
