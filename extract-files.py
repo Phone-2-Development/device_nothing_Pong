@@ -104,6 +104,30 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'(<Config\s+Id="(0x0000(?:1080|1087|1098|1099|109A))"([^>]*?Target="taro,cape,ukee"[^>]*?)\s+Fps="90"([^>]*?)/>)',
             r'\1\n        <Config\n            Id="\2"\3\4/>',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001081" Type="1" Enable="true" Timeout=")2000(" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF,([^"]*?)0x40400000, 0x1, ',
+            r'\g<1>1200\g<2>0x40800000, 1766, 0x40800100, 1324, 0x40800200, 1651,\g<3>',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001083" Enable="true" Timeout="400"\s+Resources="[^"]*?)0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF',
+            r'\g<1>0x40800000, 1440, 0x40800100, 1132, 0x40800200, 1401',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001088" Enable="true" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40800000,0xFFF, 0x40800100,0xFFF, 0x40800200, 0xFFF',
+            r'\g<1>0x40800000, 1766, 0x40800100, 1324, 0x40800200, 1766',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001089" Enable="true" Timeout=")1500("\s+Resources="[^"]*?)0x40800000,0xFFF, 0x40800100,0xFFF, 0x40800200,0xFFF',
+            r'\g<1>1000\g<2>0x40800000, 1555, 0x40800100, 1228, 0x40800200, 1536',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x000010(?:80|87)" Type="1" Enable="true"(?: Timeout="0")? Target="taro,cape,ukee"(?: Fps="(?:60|90|120)")?\s+Resources="[^"]*?)0x40800200, 1000,\s+',
+            r'\1',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x000010(?:80|87)" Type="1" Enable="true"(?: Timeout="0")? Target="taro,cape,ukee" Fps="120"\s+Resources="[^"]*?),\s+0x41000200, 1,\s+0x40CE0200, 0x0023000A',
+            r'\1',
         ),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('fsetxattr: 1')
