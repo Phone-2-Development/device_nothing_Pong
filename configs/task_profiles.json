@@ -29,13 +29,6 @@
             "Controller": "cpuset",
             "Path": "foreground"
           }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "cpu",
-            "Path": "rt"
-          }
         }
       ]
     }
