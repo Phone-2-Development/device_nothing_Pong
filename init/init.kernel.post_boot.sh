@@ -117,7 +117,7 @@ echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
 echo 1228800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-echo 556800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+echo 300000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 echo 1804800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
 
