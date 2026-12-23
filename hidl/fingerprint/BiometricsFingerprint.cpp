@@ -222,10 +222,14 @@ Return<RequestStatus> BiometricsFingerprint::enroll(const hidl_array<uint8_t, 69
 }
 
 Return<RequestStatus> BiometricsFingerprint::postEnroll() {
-    setFodHbm(false);
-    if (!mDevice) return RequestStatus::SYS_UNKNOWN;
+    if (!mDevice) {
+        std::lock_guard<std::mutex> lock(mFingerMutex);
+        setFodHbm(false);
+        return RequestStatus::SYS_UNKNOWN;
+    }
     {
         std::lock_guard<std::mutex> lock(mFingerMutex);
+        setFodHbm(false);
         mFingerDown = false;
         wakeFodWaitLoop();
         mGoodixFingerDown = false;
@@ -242,10 +246,14 @@ Return<uint64_t> BiometricsFingerprint::getAuthenticatorId() {
 }
 
 Return<RequestStatus> BiometricsFingerprint::cancel() {
-    setFodHbm(false);
-    if (!mDevice) return RequestStatus::SYS_UNKNOWN;
+    if (!mDevice) {
+        std::lock_guard<std::mutex> lock(mFingerMutex);
+        setFodHbm(false);
+        return RequestStatus::SYS_UNKNOWN;
+    }
     {
         std::lock_guard<std::mutex> lock(mFingerMutex);
+        setFodHbm(false);
         mFingerDown = false;
         wakeFodWaitLoop();
         mGoodixFingerDown = false;
@@ -580,8 +588,8 @@ Return<bool> BiometricsFingerprint::isUdfps(uint32_t /* sensorId */) {
 
 Return<void> BiometricsFingerprint::onFingerDown(uint32_t /* x */, uint32_t /* y */,
                                                  float /* minor */, float /* major */) {
-    setFodHbm(true);
     std::lock_guard<std::mutex> lock(mFingerMutex);
+    setFodHbm(true);
     mFingerDown = true;
     if (mFodUiFd < 0 || !mFodThread.joinable() || readBool(mFodUiFd)) {
         sendGoodixFingerLocked(true);
@@ -592,8 +600,8 @@ Return<void> BiometricsFingerprint::onFingerDown(uint32_t /* x */, uint32_t /* y
 }
 
 Return<void> BiometricsFingerprint::onFingerUp() {
-    setFodHbm(false);
     std::lock_guard<std::mutex> lock(mFingerMutex);
+    setFodHbm(false);
     mFingerDown = false;
     wakeFodWaitLoop();
     sendGoodixFingerLocked(false);
