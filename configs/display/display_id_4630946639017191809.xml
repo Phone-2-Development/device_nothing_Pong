@@ -53,23 +53,23 @@
             <timeMaxSecs>300</timeMaxSecs>
             <timeMinSecs>60</timeMinSecs>
         </timing>
-        <minimumHdrPercentOfScreen>0.4</minimumHdrPercentOfScreen>
+        <minimumHdrPercentOfScreen>0.5</minimumHdrPercentOfScreen>
         <sdrHdrRatioMap>
             <point>
                 <sdrNits>2.0</sdrNits>
-                <hdrRatio>4.0</hdrRatio>
+                <hdrRatio>2.5</hdrRatio>
             </point>
             <point>
                 <sdrNits>100.0</sdrNits>
-                <hdrRatio>4.5</hdrRatio>
-            </point>
-            <point>
-                <sdrNits>200.0</sdrNits>
                 <hdrRatio>3.0</hdrRatio>
             </point>
             <point>
-                <sdrNits>300.0</sdrNits>
+                <sdrNits>200.0</sdrNits>
                 <hdrRatio>2.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>300.0</sdrNits>
+                <hdrRatio>2.2</hdrRatio>
             </point>
             <point>
                 <sdrNits>400.0</sdrNits>
