@@ -8,6 +8,8 @@ package org.lineageos.dirac.pong;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.hardware.display.DisplayManager;
+import android.media.AudioAttributes;
+import android.media.AudioDeviceAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.audiofx.AudioEffect;
@@ -19,6 +21,8 @@ import androidx.preference.PreferenceManager;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 public final class DiracController {
@@ -33,12 +37,23 @@ public final class DiracController {
     private static final UUID EFFECT_UUID_DIRAC =
             UUID.fromString("ae737c63-f2c0-5457-909e-1e940c91b67b");
 
+    private static final AudioAttributes MEDIA_ATTRIBUTES =
+            new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build();
+
     private static final int CMD_SET_CONFIG = 0x10012de0;
     private static final int CMD_SET_FLOAT_PARAM = 0x10012de1;
 
     private static final int PARAM_ROTATION = 1;
     private static final int PARAM_VOLUME = 5;
     private static final int PARAM_ENABLE = 6;
+
+    private enum Route {
+        NONE,
+        SPEAKER,
+        HEADSET
+    }
 
     private static DiracController sInstance;
 
@@ -47,6 +62,8 @@ public final class DiracController {
     private final DisplayManager mDisplayManager;
     private final SharedPreferences mPrefs;
     private AudioEffect mEffect;
+    private Route mActiveRoute = Route.NONE;
+    private String mActivePreset;
     private int mLastVolume = -1;
 
     private DiracController(Context context) {
@@ -64,22 +81,31 @@ public final class DiracController {
         return sInstance;
     }
 
-    private void ensureEffectLocked() {
-        if (mEffect != null) {
-            try {
-                if (mEffect.hasControl()) {
-                    return;
-                }
-            } catch (RuntimeException e) {
-                releaseEffectLocked();
-            }
+    private boolean hasLiveEffectLocked() {
+        if (mEffect == null) {
+            return false;
         }
+        try {
+            return mEffect.hasControl();
+        } catch (RuntimeException e) {
+            releaseEffectLocked();
+            return false;
+        }
+    }
+
+    private boolean ensureEffectLocked() {
+        if (hasLiveEffectLocked()) {
+            return false;
+        }
+        releaseEffectLocked();
         try {
             mEffect = new AudioEffect(EFFECT_TYPE_DIRAC, EFFECT_UUID_DIRAC, 0, 0);
             mLastVolume = -1;
+            return true;
         } catch (RuntimeException e) {
             Log.e(TAG, "Failed to instantiate Dirac AudioEffect", e);
             mEffect = null;
+            return false;
         }
     }
 
@@ -94,6 +120,20 @@ public final class DiracController {
         }
     }
 
+    private void disableAndReleaseLocked() {
+        if (mEffect != null) {
+            setFloatParamLocked(PARAM_ENABLE, 0.0f);
+            try {
+                mEffect.setEnabled(false);
+            } catch (RuntimeException e) {
+                Log.e(TAG, "Failed to disable Dirac effect", e);
+            }
+            releaseEffectLocked();
+        }
+        mActiveRoute = Route.NONE;
+        mActivePreset = null;
+    }
+
     public synchronized boolean isEnabled() {
         return mPrefs.getBoolean(KEY_ENABLED, true);
     }
@@ -105,66 +145,77 @@ public final class DiracController {
 
     public synchronized void setSpeakerPreset(String preset) {
         mPrefs.edit().putString(KEY_SPEAKER_PRESET, preset).apply();
-        applyActivePresetLocked();
+        applyLocked(false);
     }
 
     public synchronized void setHeadsetPreset(String preset) {
         mPrefs.edit().putString(KEY_HEADSET_PRESET, preset).apply();
-        applyActivePresetLocked();
+        applyLocked(false);
     }
 
     public synchronized void applyAll() {
-        ensureEffectLocked();
-        if (mEffect == null) {
-            return;
-        }
-        boolean enabled = isEnabled();
-        setFloatParamLocked(PARAM_ENABLE, enabled ? 1.0f : 0.0f);
-        try {
-            mEffect.setEnabled(enabled);
-        } catch (RuntimeException e) {
-            Log.e(TAG, "Failed to toggle Dirac effect", e);
-        }
-        if (enabled) {
-            applyActivePresetLocked();
-            updateVolumeLocked(true);
-            updateRotationLocked();
-        } else {
-            mLastVolume = -1;
-        }
+        applyLocked(true);
     }
 
     public synchronized void updateRouting() {
-        if (isEnabled()) {
-            applyActivePresetLocked();
+        applyLocked(false);
+    }
+
+    private void applyLocked(boolean force) {
+        if (!isEnabled()) {
+            disableAndReleaseLocked();
+            return;
         }
+
+        Route route = resolveMediaRoute();
+        if (route == Route.NONE) {
+            disableAndReleaseLocked();
+            return;
+        }
+
+        String preset = route == Route.HEADSET
+                ? mPrefs.getString(KEY_HEADSET_PRESET, "EXT_1")
+                : mPrefs.getString(KEY_SPEAKER_PRESET, "MUSIC");
+
+        boolean routeChanged = route != mActiveRoute;
+        boolean presetChanged = !Objects.equals(preset, mActivePreset);
+        if (!force && !routeChanged && !presetChanged && hasLiveEffectLocked()) {
+            return;
+        }
+
+        boolean created = ensureEffectLocked();
+        if (mEffect == null) {
+            mActiveRoute = Route.NONE;
+            mActivePreset = null;
+            return;
+        }
+
+        setFloatParamLocked(PARAM_ENABLE, 1.0f);
+        try {
+            mEffect.setEnabled(true);
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Failed to enable Dirac effect", e);
+        }
+        setConfigLocked(preset);
+        mActiveRoute = route;
+        mActivePreset = preset;
+        updateVolumeLocked(force || created || routeChanged);
+        updateRotationLocked();
     }
 
     public synchronized void updateVolume() {
-        if (isEnabled()) {
+        if (isEnabled() && mActiveRoute != Route.NONE && hasLiveEffectLocked()) {
             updateVolumeLocked(false);
         }
     }
 
     public synchronized void updateRotation() {
-        if (isEnabled()) {
+        if (isEnabled() && mActiveRoute != Route.NONE && hasLiveEffectLocked()) {
             updateRotationLocked();
         }
     }
 
-    private void applyActivePresetLocked() {
-        ensureEffectLocked();
-        if (mEffect == null) {
-            return;
-        }
-        String preset = isWiredOrUsbHeadsetConnected()
-                ? mPrefs.getString(KEY_HEADSET_PRESET, "EXT_1")
-                : mPrefs.getString(KEY_SPEAKER_PRESET, "MUSIC");
-        setConfigLocked(preset);
-    }
-
     private void updateVolumeLocked(boolean force) {
-        ensureEffectLocked();
         if (mEffect == null || mAudioManager == null) {
             return;
         }
@@ -181,7 +232,6 @@ public final class DiracController {
     }
 
     private void updateRotationLocked() {
-        ensureEffectLocked();
         if (mEffect == null || mDisplayManager == null) {
             return;
         }
@@ -190,21 +240,70 @@ public final class DiracController {
         setFloatParamLocked(PARAM_ROTATION, (float) rot);
     }
 
-    private boolean isWiredOrUsbHeadsetConnected() {
+    private Route resolveMediaRoute() {
         if (mAudioManager == null) {
-            return false;
+            return Route.NONE;
         }
-        AudioDeviceInfo[] devices = mAudioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS);
-        for (AudioDeviceInfo dev : devices) {
+        try {
+            List<AudioDeviceAttributes> devices =
+                    mAudioManager.getDevicesForAttributes(MEDIA_ATTRIBUTES);
+            if (!devices.isEmpty()) {
+                boolean hasHeadset = false;
+                boolean hasSpeaker = false;
+                for (AudioDeviceAttributes dev : devices) {
+                    int type = dev.getType();
+                    if (isWiredOrUsbHeadset(type)) {
+                        hasHeadset = true;
+                    } else if (isSpeaker(type)) {
+                        hasSpeaker = true;
+                    } else {
+                        return Route.NONE;
+                    }
+                }
+                if (hasHeadset) {
+                    return Route.HEADSET;
+                }
+                if (hasSpeaker) {
+                    return Route.SPEAKER;
+                }
+                return Route.NONE;
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Failed to query active media route, falling back to output list", e);
+        }
+
+        AudioDeviceInfo[] outputs = mAudioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS);
+        boolean hasHeadset = false;
+        for (AudioDeviceInfo dev : outputs) {
             int type = dev.getType();
-            if (type == AudioDeviceInfo.TYPE_WIRED_HEADSET
-                    || type == AudioDeviceInfo.TYPE_WIRED_HEADPHONES
-                    || type == AudioDeviceInfo.TYPE_USB_HEADSET
-                    || type == AudioDeviceInfo.TYPE_USB_DEVICE) {
-                return true;
+            if (isBluetoothOrExternalOutput(type)) {
+                return Route.NONE;
+            }
+            if (isWiredOrUsbHeadset(type)) {
+                hasHeadset = true;
             }
         }
-        return false;
+        return hasHeadset ? Route.HEADSET : Route.SPEAKER;
+    }
+
+    private static boolean isSpeaker(int type) {
+        return type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
+                || type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE;
+    }
+
+    private static boolean isWiredOrUsbHeadset(int type) {
+        return type == AudioDeviceInfo.TYPE_WIRED_HEADSET
+                || type == AudioDeviceInfo.TYPE_WIRED_HEADPHONES
+                || type == AudioDeviceInfo.TYPE_USB_HEADSET
+                || type == AudioDeviceInfo.TYPE_USB_DEVICE;
+    }
+
+    private static boolean isBluetoothOrExternalOutput(int type) {
+        return type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP
+                || type == AudioDeviceInfo.TYPE_BLE_HEADSET
+                || type == AudioDeviceInfo.TYPE_BLE_SPEAKER
+                || type == AudioDeviceInfo.TYPE_BLE_BROADCAST
+                || type == AudioDeviceInfo.TYPE_HEARING_AID;
     }
 
     private void setConfigLocked(String configName) {

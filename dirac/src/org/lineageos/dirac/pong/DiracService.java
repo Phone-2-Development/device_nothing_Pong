@@ -14,10 +14,12 @@ import android.content.res.Configuration;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.media.AudioPlaybackConfiguration;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -41,6 +43,14 @@ public class DiracService extends Service {
             runAsync(() -> DiracController.getInstance(DiracService.this).updateRouting());
         }
     };
+
+    private final AudioManager.AudioPlaybackCallback mPlaybackCallback =
+            new AudioManager.AudioPlaybackCallback() {
+                @Override
+                public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> configs) {
+                    runAsync(() -> DiracController.getInstance(DiracService.this).updateRouting());
+                }
+            };
 
     private final BroadcastReceiver mVolumeReceiver = new BroadcastReceiver() {
         @Override
@@ -69,8 +79,9 @@ public class DiracService extends Service {
 
         mAudioManager = getSystemService(AudioManager.class);
         if (mAudioManager != null) {
-            mAudioManager.registerAudioDeviceCallback(
-                    mDeviceCallback, new Handler(Looper.getMainLooper()));
+            Handler mainHandler = new Handler(Looper.getMainLooper());
+            mAudioManager.registerAudioDeviceCallback(mDeviceCallback, mainHandler);
+            mAudioManager.registerAudioPlaybackCallback(mPlaybackCallback, mainHandler);
         }
 
         IntentFilter filter = new IntentFilter(VOLUME_CHANGED_ACTION);
@@ -98,6 +109,7 @@ public class DiracService extends Service {
         unregisterReceiver(mVolumeReceiver);
         if (mAudioManager != null) {
             mAudioManager.unregisterAudioDeviceCallback(mDeviceCallback);
+            mAudioManager.unregisterAudioPlaybackCallback(mPlaybackCallback);
         }
         if (mExecutor != null) {
             mExecutor.shutdown();
