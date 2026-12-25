@@ -9,6 +9,8 @@
     <string name="dirac_enable_title">Use Dirac Audio</string>
     <string name="dirac_speaker_preset_title">Speaker scene</string>
     <string name="dirac_headset_preset_title">Wired &amp; USB headset profile</string>
+    <string name="dirac_bluetooth_title">Apply to Bluetooth audio</string>
+    <string name="dirac_bluetooth_summary">Use scene preset over Bluetooth (disables audio offload and increases battery use)</string>
     <string name="dirac_preset_music">Music</string>
     <string name="dirac_preset_movie">Movie</string>
     <string name="dirac_preset_game">Game</string>
