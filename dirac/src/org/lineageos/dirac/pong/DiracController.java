@@ -31,6 +31,7 @@ public final class DiracController {
     public static final String KEY_ENABLED = "dirac_enabled";
     public static final String KEY_SPEAKER_PRESET = "dirac_speaker_preset";
     public static final String KEY_HEADSET_PRESET = "dirac_headset_preset";
+    public static final String KEY_BLUETOOTH_ENABLED = "dirac_bluetooth_enabled";
 
     private static final UUID EFFECT_TYPE_DIRAC =
             UUID.fromString("ec7178ec-e5e1-4432-a3f4-4657e6795210");
@@ -52,7 +53,8 @@ public final class DiracController {
     private enum Route {
         NONE,
         SPEAKER,
-        HEADSET
+        HEADSET,
+        BLUETOOTH
     }
 
     private static DiracController sInstance;
@@ -153,6 +155,15 @@ public final class DiracController {
         applyLocked(false);
     }
 
+    public synchronized boolean isBluetoothEnabled() {
+        return mPrefs.getBoolean(KEY_BLUETOOTH_ENABLED, false);
+    }
+
+    public synchronized void setBluetoothEnabled(boolean enabled) {
+        mPrefs.edit().putBoolean(KEY_BLUETOOTH_ENABLED, enabled).apply();
+        applyLocked(false);
+    }
+
     public synchronized void applyAll() {
         applyLocked(true);
     }
@@ -250,15 +261,21 @@ public final class DiracController {
             if (!devices.isEmpty()) {
                 boolean hasHeadset = false;
                 boolean hasSpeaker = false;
+                boolean hasBluetooth = false;
                 for (AudioDeviceAttributes dev : devices) {
                     int type = dev.getType();
                     if (isWiredOrUsbHeadset(type)) {
                         hasHeadset = true;
                     } else if (isSpeaker(type)) {
                         hasSpeaker = true;
+                    } else if (isBluetoothOutput(type)) {
+                        hasBluetooth = true;
                     } else {
                         return Route.NONE;
                     }
+                }
+                if (hasBluetooth) {
+                    return isBluetoothEnabled() ? Route.BLUETOOTH : Route.NONE;
                 }
                 if (hasHeadset) {
                     return Route.HEADSET;
@@ -276,8 +293,8 @@ public final class DiracController {
         boolean hasHeadset = false;
         for (AudioDeviceInfo dev : outputs) {
             int type = dev.getType();
-            if (isBluetoothOrExternalOutput(type)) {
-                return Route.NONE;
+            if (isBluetoothOutput(type)) {
+                return isBluetoothEnabled() ? Route.BLUETOOTH : Route.NONE;
             }
             if (isWiredOrUsbHeadset(type)) {
                 hasHeadset = true;
@@ -298,7 +315,7 @@ public final class DiracController {
                 || type == AudioDeviceInfo.TYPE_USB_DEVICE;
     }
 
-    private static boolean isBluetoothOrExternalOutput(int type) {
+    private static boolean isBluetoothOutput(int type) {
         return type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP
                 || type == AudioDeviceInfo.TYPE_BLE_HEADSET
                 || type == AudioDeviceInfo.TYPE_BLE_SPEAKER
