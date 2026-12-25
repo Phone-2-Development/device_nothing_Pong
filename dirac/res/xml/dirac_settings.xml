@@ -29,4 +29,11 @@
         android:key="dirac_headset_preset"
         android:title="@string/dirac_headset_preset_title"
         app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:dependency="dirac_enabled"
+        android:key="dirac_bluetooth_enabled"
+        android:summary="@string/dirac_bluetooth_summary"
+        android:title="@string/dirac_bluetooth_title" />
 </PreferenceScreen>
