@@ -131,12 +131,16 @@ blob_fixups: blob_fixups_user_type = {
             r'\1\n        <Config\n            Id="\2"\3\4/>',
         )
         .regex_replace(
-            r'(<Config\s+Id="0x00001081" Type="1" Enable="true" Timeout=")2000(" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF,([^"]*?)0x40400000, 0x1, ',
-            r'\g<1>1200\g<2>0x40800000, 1766, 0x40800100, 1324, 0x40800200, 1651,\g<3>',
+            r'(<Config\s+Id="0x00001081" Type="1" Enable="true" Timeout=")2000(" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF,([^"]*?)0x40400000, 0x1, ([^"]*?)0x4281C000, 2000',
+            r'\g<1>900\g<2>0x40800000, 1555, 0x40800100, 1132, 0x40800200, 1401,\g<3>\g<4>0x4281C000, 500',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001081" Type="6" Enable="true" Timeout=")2000(" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40408000, 0x63,([^"]*?)0x40800200, 0x76C,\s+0x40800000, 0x76C, 0x40800100, 0x4B0',
+            r'\g<1>1000\g<2>0x40408000, 0x14,\g<3>0x40800200, 1401, 0x40800000, 1440, 0x40800100, 1056',
         )
         .regex_replace(
             r'(<Config\s+Id="0x00001083" Enable="true" Timeout="400"\s+Resources="[^"]*?)0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF',
-            r'\g<1>0x40800000, 1440, 0x40800100, 1132, 0x40800200, 1401',
+            r'\g<1>0x40800000, 1209, 0x40800100, 940, 0x40800200, 1171',
         )
         .regex_replace(
             r'(<Config\s+Id="0x00001088" Enable="true" Target="taro,cape,ukee"\s+Resources="[^"]*?)0x40800000,0xFFF, 0x40800100,0xFFF, 0x40800200, 0xFFF',
@@ -144,15 +148,27 @@ blob_fixups: blob_fixups_user_type = {
         )
         .regex_replace(
             r'(<Config\s+Id="0x00001089" Enable="true" Timeout=")1500("\s+Resources="[^"]*?)0x40800000,0xFFF, 0x40800100,0xFFF, 0x40800200,0xFFF',
-            r'\g<1>1000\g<2>0x40800000, 1555, 0x40800100, 1228, 0x40800200, 1536',
+            r'\g<1>700\g<2>0x40800000, 1324, 0x40800100, 1056, 0x40800200, 1286',
         )
         .regex_replace(
-            r'(<Config\s+Id="0x000010(?:80|87)" Type="1" Enable="true"(?: Timeout="0")? Target="taro,cape,ukee"(?: Fps="(?:60|90|120)")?\s+Resources="[^"]*?)0x40800200, 1000,\s+',
-            r'\1',
+            r'(<Config\s+Id="0x000010(?:80|87)" Type="(?:1|4)" Enable="true"(?: Timeout="(?:0|80)")? Target="taro,cape,ukee"(?: Fps="(?:60|90|120)")?\s+Resources="[^"]*?)0x40800000, 1000, 0x40800100, 1000, 0x40800200, 1000,',
+            r'\g<1>0x40800000, 883, 0x40800100, 806,',
         )
         .regex_replace(
-            r'(<Config\s+Id="0x000010(?:80|87)" Type="1" Enable="true"(?: Timeout="0")? Target="taro,cape,ukee" Fps="120"\s+Resources="[^"]*?),\s+0x41000200, 1,\s+0x40CE0200, 0x0023000A',
-            r'\1',
+            r'(<Config\s+Id="0x000010(?:80|87)" Type="(?:1|4)" Enable="true"(?: Timeout="(?:0|80)")? Target="taro,cape,ukee"(?: Fps="(?:60|90)")?\s+Resources="[^"]*?)0x40408000, 0x63,([^"]*?)0x41000000, 3',
+            r'\g<1>0x40408000, 0x14,\g<2>0x41000000, 1',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x000010(?:80|87)" Type="(?:1|4)" Enable="true"(?: Timeout="(?:0|80)")? Target="taro,cape,ukee" Fps="120"\s+Resources="[^"]*?)0x40408000, 0x63,([^"]*?)0x41000000, 3, 0x40C78000, 0, 0x40C7C000, 0, 0x41000200, 1,\s+0x40CE0200, 0x0023000A',
+            r'\g<1>0x40408000, 0x14,\g<2>0x41000000, 2',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001090" Enable="true" Timeout="1000" Target="taro,cape,ukee"\s+Resources=")0x40800100, 1000, 0x42804000, 0',
+            r'\g<1>0x40800100, 940, 0x42804000, 7',
+        )
+        .regex_replace(
+            r'(<Config\s+Id="0x00001097" Type="0" Enable="true" Timeout=")5000(" Target="taro,cape,ukee" Fps="120"\s+Resources=")0x40800000, 1500, 0x42804000, 0',
+            r'\g<1>1200\g<2>0x40800000, 1209, 0x42804000, 7',
         ),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('fsetxattr: 1')
