@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="false"
+        android:key="wifi_low_latency_enabled"
+        android:title="@string/wifi_low_latency_enable_title" />
+
+    <PreferenceCategory
+        android:key="wifi_low_latency_apps_category"
+        android:title="@string/wifi_low_latency_apps_category" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="wifi_low_latency_footer"
+        android:selectable="false"
+        android:title="@string/wifi_low_latency_footer" />
+</PreferenceScreen>
