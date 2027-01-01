@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="wifi_low_latency_title">Wi-Fi Low Latency</string>
+    <string name="wifi_low_latency_enable_title">Use Wi-Fi Low Latency</string>
+    <string name="wifi_low_latency_apps_category">Selected apps</string>
+    <string name="wifi_low_latency_footer">Holds a low-latency Wi-Fi lock (suppressing background and DFS scans) while any selected app is in the foreground.</string>
+</resources>

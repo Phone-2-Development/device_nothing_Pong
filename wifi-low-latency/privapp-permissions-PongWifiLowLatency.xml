@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <privapp-permissions package="org.lineageos.wifilowlatency.pong">
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.REAL_GET_TASKS" />
+        <permission name="android.permission.UPDATE_DEVICE_STATS" />
+    </privapp-permissions>
+</permissions>
